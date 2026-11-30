@@ -43,10 +43,14 @@ un login que nunca llegaba. Al pasar el servicio a .NET actual añadí un semáf
 alrededor del SDK de SAP, para que solo una operación esté conectada a la vez y
 el resto espere su turno. Los congelamientos se acabaron por completo.
 
-Enviar facturas era una operación bloqueante. Un clic mandaba miles de correos y
-dejaba al usuario atado durante horas. Puse los correos en una cola y un
-microservicio aparte los envía uno por uno, así la gente sigue trabajando y los
-fallos aparecen en una página de errores. Fue un proyecto pequeño, pero el primer
+Enviar facturas era una operación bloqueante. Un clic mandaba cientos de
+facturas y otros documentos y dejaba al usuario atado durante horas, y si uno
+fallaba toda la operación devolvía un error sin forma de saber qué había salido.
+Yo ya había escrito un servicio pequeño que envía correos en segundo plano con
+Hangfire y reporta cada resultado por RabbitMQ. Un segundo servicio pequeño ahora
+recibe las facturas del botón de enviar, se las pasa y actualiza cada estado
+según el resultado. La gente le da a enviar y se va a hacer otra cosa, y
+reintenta las que fallaron. Fue un proyecto pequeño, pero parte del primer
 trabajo asíncrono de la empresa.
 
 Conectarse a APIs externas significaba que un desarrollador escribiera un

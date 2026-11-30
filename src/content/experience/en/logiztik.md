@@ -43,11 +43,14 @@ moving the service to current .NET I added a semaphore around the SAP SDK, so
 only one operation is logged in at a time and the rest wait their turn. The
 freezes stopped completely.
 
-Sending invoices was a blocking operation. One click sent thousands of emails and
-tied the user up for hours. I put the emails in a queue and a separate
-microservice sends them one by one, so people keep working and any failures show
-on an error page. It was a small project, but the first async work the company
-had done.
+Sending invoices was a blocking operation. One click sent hundreds of invoices
+and other documents and tied the user up for hours, and if one failed the whole
+thing returned an error with no way to know what had gone out. I had already
+written a small service that sends emails in the background with Hangfire and
+reports each result through RabbitMQ. A second small service now takes the
+invoices from the send button, hands them to it and updates each status from
+the result. People click send and go do something else, and retry the ones that
+failed. It was a small project, but part of the company's first async work.
 
 Connecting to external APIs meant a developer writing a whole new connector each
 time, and the APIs kept changing or new ones kept arriving. Most of them follow

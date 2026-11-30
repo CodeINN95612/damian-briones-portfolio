@@ -12,8 +12,8 @@ approach problems.
 
 > **Status:** work in progress. The contact details, portrait and CV are real,
 > carried over from the old React portfolio on the `main` branch, and so are the
-> three jobs (MikMak, Logiztik, CloudStudio). One case study is real
-> (`sap-freezes`). The other blog posts are sample text.
+> three jobs (MikMak, Logiztik, CloudStudio). Two case studies are real
+> (`sap-freezes`, `invoice-queue`). The other blog posts are sample text.
 
 ## How it's organised
 

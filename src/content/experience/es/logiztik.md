@@ -7,7 +7,7 @@ start: "2023-08"
 end: "2025-08"
 highlights:
   - metric: "Reinicios → 0"
-    label: El servicio de SAP del que dependía contabilidad se congelaba y exigía reiniciar todo el servidor varias veces por semana. Un semáforo que limita las conexiones a SAP lo resolvió para siempre.
+    label: El servicio de SAP del que dependía contabilidad se congelaba y había que reiniciarlo a mano varias veces por semana. Un semáforo que permite un solo login a SAP a la vez lo resolvió para siempre.
   - metric: "Meses → config"
     label: Conectarse a una API externa nueva implicaba que un desarrollador escribiera un conector nuevo, lo que podía tomar meses. Ahora es una entrada nueva con los parámetros correctos.
   - metric: "5 min → ms"
@@ -35,14 +35,13 @@ desenredar. La pasé completa a .NET 8 con Clean Architecture, yo solo y con un
 líder revisando el trabajo.
 
 Contabilidad usaba un servicio viejo que convertía nuestros datos financieros a
-algo que SAP entendía. Se congelaba seguido, y TI tenía que reiniciar todo el
-servidor varias veces por semana o contabilidad no podía trabajar. Nuestra
-licencia de SAP limitaba el número de conexiones, y cuando había suficientes
-abiertas, SAP no rechazaba la siguiente, la dejaba colgada para siempre. Reiniciar
-el servicio no ayudaba, porque las conexiones colgadas seguían bloqueando la base
-de datos. Al pasar el servicio a .NET actual añadí un semáforo alrededor del SDK
-de SAP para que nunca abra más conexiones de las permitidas. Los congelamientos
-se acabaron por completo.
+algo que SAP entendía. Se congelaba seguido, y TI tenía que reiniciarlo a mano
+varias veces por semana, a veces varias veces al día, o contabilidad no podía
+trabajar. Nuestra licencia solo permitía una sesión en la base de datos a la vez, y
+HANA no la liberaba apenas una sesión hacía logout. Entonces, cuando dos operaciones se cruzaban, la segunda esperaba
+un login que nunca llegaba. Al pasar el servicio a .NET actual añadí un semáforo
+alrededor del SDK de SAP, para que solo una operación esté conectada a la vez y
+el resto espere su turno. Los congelamientos se acabaron por completo.
 
 Enviar facturas era una operación bloqueante. Un clic mandaba miles de correos y
 dejaba al usuario atado durante horas. Puse los correos en una cola y un

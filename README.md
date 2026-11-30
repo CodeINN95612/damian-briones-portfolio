@@ -12,7 +12,8 @@ approach problems.
 
 > **Status:** work in progress. The contact details, portrait and CV are real,
 > carried over from the old React portfolio on the `main` branch, and so are the
-> three jobs (MikMak, Logiztik, CloudStudio). The blog posts are sample text.
+> three jobs (MikMak, Logiztik, CloudStudio). One case study is real
+> (`sap-freezes`). The other blog posts are sample text.
 
 ## How it's organised
 
@@ -75,6 +76,9 @@ category: case-study # case-study | project | research | personal
 experience: mikmak # optional: slug of a job
 ---
 ```
+
+**Case study.** The required and optional sections, and the frontmatter rules,
+are in [`.claude/rules/case-studies.md`](.claude/rules/case-studies.md).
 
 **Job.** Add `src/content/experience/{es,en}/<slug>.md`. Keep only the latest
 position, give one to three `highlights` (a short figure and what it means),

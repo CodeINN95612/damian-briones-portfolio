@@ -6,8 +6,8 @@ location: Remote · Ecuador
 start: "2023-08"
 end: "2025-08"
 highlights:
-  - metric: "Reboots → 0"
-    label: The SAP service accounting depended on froze and needed a full server reboot several times a week. A semaphore capping SAP connections fixed it for good.
+  - metric: "Resets → 0"
+    label: The SAP service accounting depended on froze and had to be reset by hand several times a week. A semaphore allowing one SAP login at a time fixed it for good.
   - metric: "Months → config"
     label: Connecting to a new external API used to mean a developer writing a new connector, which could take months. Now it's a new entry with the right parameters.
   - metric: "5 min → ms"
@@ -34,13 +34,14 @@ I moved all of it to .NET 8 with Clean Architecture, on my own with a lead
 looking over the work.
 
 Accounting used an old service that turned our financial data into something SAP
-understood. It kept freezing, and IT had to reboot the whole server several times
-a week or accounting couldn't work. Our SAP licence capped the number of
-connections, and once enough were open, SAP didn't refuse the next one, it hung
-it forever. Restarting the service didn't help, because the hung connections kept
-blocking the database. While moving the service to current .NET I added a
-semaphore around the SAP SDK so it never opens more connections than allowed.
-The freezes stopped completely.
+understood. It kept freezing, and IT had to reset it by hand several times a
+week, sometimes several times a day, or accounting couldn't work. Our licence only
+allowed one session in the database at a time, and HANA didn't release it right
+away when a session logged out. So when two
+operations overlapped, the second one waited for a login that never came. While
+moving the service to current .NET I added a semaphore around the SAP SDK, so
+only one operation is logged in at a time and the rest wait their turn. The
+freezes stopped completely.
 
 Sending invoices was a blocking operation. One click sent thousands of emails and
 tied the user up for hours. I put the emails in a queue and a separate

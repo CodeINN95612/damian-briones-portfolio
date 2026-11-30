@@ -3,7 +3,8 @@
 A bilingual (es/en) Astro portfolio for freelance software architecture, design
 and cloud work. `README.md` is the guide to the pages, structure and content
 model; read it first and keep it current (see `.claude/rules/readme.md`).
-Accessibility rules are in `.claude/rules/accessibility.md`.
+Accessibility rules are in `.claude/rules/accessibility.md`, and the case study
+template is in `.claude/rules/case-studies.md`.
 
 ## Conventions
 

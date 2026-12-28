@@ -1,0 +1,102 @@
+---
+import { dots, flow } from "../lib/drawing";
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// What a power cut in the office does to everyone else, with the server there and
+// with the system in the cloud. The office stops in both, on purpose: the cloud
+// does not bring the power back. A solid line is people using the system, a dotted
+// one with a cross is a connection that is down.
+const drawings = [
+  { state: "before", on: false, title: "server", where: "serverWhere" },
+  { state: "after", on: true, title: "system", where: "systemWhere" },
+] as const;
+
+const places = [
+  { key: "office", y: 1 },
+  { key: "warehouse", y: 75 },
+  { key: "sales", y: 149 },
+] as const;
+---
+
+<div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+  {
+    drawings.map(({ state, on, title, where }) => (
+      <figure>
+        <svg
+          viewBox="0 0 340 200"
+          role="img"
+          aria-label={t(`cloudPage.outage.${state}Alt`)}
+          class="w-full max-w-md text-[13px] font-medium"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          {places.map(({ key, y }) => {
+            const works = on && key !== "office";
+            const from = y + 25;
+            const end = 100 + (from - 100) / 6;
+            const middle = (from + end) / 2;
+            const status =
+              key === "office" ? "noPower" : works ? "working" : "stopped";
+            return (
+              <>
+                {works && <path d={`M147 ${from - 3} C178 ${from - 3} 178 ${end - 3} 208 ${end - 3}`} {...flow} />}
+                <path d={`M147 ${from + 3} C178 ${from + 3} 178 ${end + 3} 208 ${end + 3}`} {...dots} />
+                {!works && (
+                  <>
+                    <circle cx="177.5" cy={middle + 3} r="10" class="fill-background" />
+                    <path
+                      d={`M172.5 ${middle - 2} l10 10 m0 -10 l-10 10`}
+                      class="stroke-foreground"
+                      stroke-width="2.5"
+                    />
+                  </>
+                )}
+                <rect
+                  x="1"
+                  y={y}
+                  width="146"
+                  height="50"
+                  rx="8"
+                  class={works ? "fill-background stroke-primary-ink" : "fill-foreground/8 stroke-foreground/30"}
+                  stroke-width={works ? 2 : 1.5}
+                />
+                <text x="15" y={y + 21} class="fill-foreground text-[14px] font-semibold">
+                  {t(`cloudPage.outage.${key}`)}
+                </text>
+                <text x="15" y={y + 38} class="fill-foreground/75 text-[12.5px] font-normal">
+                  {t(`cloudPage.outage.${status}`)}
+                </text>
+              </>
+            );
+          })}
+
+          <rect
+            x="208"
+            y="62"
+            width="131"
+            height="76"
+            rx="8"
+            class={on ? "fill-primary-ink" : "fill-foreground/8 stroke-foreground/30"}
+            stroke-width="1.5"
+          />
+          <text x="224" y="97" class:list={["text-[15px] font-semibold", on ? "fill-background" : "fill-foreground"]}>
+            {t(`cloudPage.outage.${title}`)}
+          </text>
+          <text x="224" y="116" class:list={["font-normal", on ? "fill-background" : "fill-foreground/75"]}>
+            {t(`cloudPage.outage.${where}`)}
+          </text>
+        </svg>
+        <figcaption class="mt-4 max-w-sm text-pretty text-foreground/80">
+          <span class="font-medium text-foreground">
+            {t(`cloudPage.outage.${state}`)}
+          </span>{" "}
+          {t(`cloudPage.outage.${state}Text`)}
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>

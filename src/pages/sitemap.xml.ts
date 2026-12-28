@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
   // Paths have no locale prefix; every page exists in both languages.
   const pages = [
     { path: "" },
+    { path: "nube" },
     { path: "experience" },
     { path: "blog" },
     ...posts.map((post) => ({

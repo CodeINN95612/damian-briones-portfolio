@@ -1,34 +1,74 @@
 ---
+import Icon from "./Icon.astro";
+import Link from "./Link.astro";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
 const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 
-// Keys under problems in src/i18n/ui.ts.
-const problems = ["cost", "backups", "server", "knowledge"] as const;
+// The two paths of the site. Someone who does not use the cloud yet and someone
+// who already pays for AWS have different problems, so each one finds theirs and
+// goes on from there. Keys under problems in src/i18n/ui.ts.
+const paths = [
+  {
+    title: t("problems.office.title"),
+    items: [
+      t("problems.office.power"),
+      t("problems.office.slow"),
+      t("problems.office.backup"),
+      t("problems.office.unsure"),
+    ],
+    to: "nube",
+    link: t("problems.office.link"),
+  },
+  {
+    title: t("problems.aws.title"),
+    items: [
+      t("problems.aws.cost"),
+      t("problems.aws.access"),
+      t("problems.aws.backup"),
+      t("problems.aws.knowledge"),
+    ],
+    to: "#review",
+    link: t("problems.aws.link"),
+  },
+];
 ---
 
 <section id="problems" class="w-full scroll-mt-14 px-6 pt-12 pb-20 md:py-24">
-  <div
-    class="mx-auto grid max-w-4xl gap-10 md:grid-cols-[1fr_1.5fr] md:gap-16"
-  >
-    <div class="reveal">
-      <h2 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-        {t("problems.title")}
-      </h2>
-    </div>
+  <div class="mx-auto max-w-4xl">
+    <h2 class="reveal text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+      {t("problems.title")}
+    </h2>
 
-    <ul class="border-t border-foreground/10">
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-14 wrap-break-word md:grid-cols-2">
       {
-        problems.map((key, i) => (
-          <li
-            class="reveal border-b border-foreground/10 py-4 text-pretty sm:text-lg"
-            style={`--i: ${i + 1}`}
-          >
-            {t(`problems.${key}`)}
-          </li>
+        paths.map(({ title, items, to, link }, i) => (
+          <div class="reveal flex flex-col" style={`--i: ${i + 1}`}>
+            <h3 class="text-xl font-semibold tracking-tight sm:text-2xl">
+              {title}
+            </h3>
+            <ul class="mt-4 border-t border-foreground/10">
+              {items.map((item) => (
+                <li class="border-b border-foreground/10 py-3.5 text-pretty">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link
+              {to}
+              data-astro-prefetch
+              class="link group mt-5 inline-flex items-center gap-2 self-start py-1"
+            >
+              {link}
+              <Icon
+                name="arrowRight"
+                class="size-4 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+              />
+            </Link>
+          </div>
         ))
       }
-    </ul>
+    </div>
   </div>
 </section>

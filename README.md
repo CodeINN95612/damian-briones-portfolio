@@ -23,12 +23,18 @@ guaranteed savings or legal compliance.
 
 | Page          | What it's for                                                                 |
 | :------------ | :---------------------------------------------------------------------------- |
-| `/`           | The services page: hero, common problems, services, how I work, case studies, about me and a contact call to action. The nav links to its sections (`#services`, `#cases`, `#about`, `#contact`). |
-| `/experience` | The longer story: a timeline that links to each job, then one entry per job with the problems solved there, the stack and related posts. Linked from "About me" and the footer. |
+| `/`           | The services page: hero, two lists of problems (a server in the office, or AWS already) that each lead to their service, the services with a sample of what the client gets, how I work, case studies, about me and a contact call to action. |
+| `/nube`       | For companies with a server in the office that do not use the cloud yet: what changes in a power cut, what I would do with each problem, a sample plan and the questions to ask first. It has its own WhatsApp message and no AWS service names. |
+| `/experience` | The longer story: a timeline that links to each job, then one entry per job with the problems solved there, the stack and related posts. Linked from the nav, "About me" and the footer. |
 | `/blog`       | Case studies and writing, filterable by category.                             |
 
-`/experience` and each post end with the same contact call to action as the home
-page (`Cta.astro`).
+Every page except the 404 ends with the same contact call to action as the home
+page (`Cta.astro`, which a page can give its own title, text and WhatsApp message).
+
+**Navigation.** Every word in the nav opens a page: Services is the home page, then
+Experience and Blog. The Contact button goes to the contact box of the page you
+are on. Posts mark Blog as the current entry and `/nube` marks Services. Only the
+other language is shown.
 
 Also generated: `/sitemap.xml`, `/robots.txt` and a `404` page (set to `noindex`).
 
@@ -65,7 +71,7 @@ header and footer included. Blog, posts and experience put dates on the left
 │   ├── i18n/                UI strings (ui.ts) and language helpers
 │   ├── layouts/Layout.astro
 │   ├── lib/                 Helpers: experience.ts, seo.ts (URLs and schema.org data), whatsapp.ts, drawing.ts (strokes of the case drawings)
-│   ├── pages/               index, experience, blog, 404, sitemap.xml, robots.txt
+│   ├── pages/               index, nube, experience, blog, 404, sitemap.xml, robots.txt
 │   │                        (English is generated under /en/)
 │   └── styles/global.css
 └── astro.config.mjs
@@ -115,15 +121,15 @@ are several, and put figures in the sentences. The schemas are in `src/content.c
 
 **Profile.** Contact details (email, phone, LinkedIn, GitHub), the portrait
 (`src/assets/personal.jpg`, resized by Astro) and the CV (`public/cv.pdf`) are set in
-`src/data/profile.ts`. The WhatsApp links open with the message in
-`whatsapp.message` (`ui.ts`); build them with `whatsappUrl()`.
+`src/data/profile.ts`. The WhatsApp links open with a message from `whatsapp` in
+`ui.ts` (`message`, or `cloud` on `/nube`); build them with `whatsappUrl()`.
 
 ## SEO
 
 `src/components/Seo.astro`, rendered by `Layout.astro`, writes the head tags for
 every page: description, canonical URL, `hreflang` links to the other language,
 Open Graph and Twitter cards, and JSON-LD from `src/lib/seo.ts` (a `Person`,
-a `WebSite` and one `Service` per service on the home page, `BlogPosting` on
+a `WebSite` and one `Service` per service on the home page, a `Service` on `/nube`, `BlogPosting` on
 posts, breadcrumbs on the rest).
 
 - Each page passes `title` and `description` to `<Layout>`. The home page

@@ -11,23 +11,33 @@ import {
 const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 
-// The page you're on, minus any locale prefix — so switching language keeps you
-// on the same page instead of dropping you at the homepage. The 404 page isn't
-// a real address in the other language, so from there it does go home.
+// The page you're on, minus any locale prefix, so switching language keeps you
+// on it instead of dropping you at the homepage. The 404 page isn't a real
+// address in the other language, so from there it does go home.
 const currentPath = getPathWithoutLocale(Astro.url.pathname);
-const path = /^404\/?$/.test(currentPath) ? "" : currentPath;
+const notFound = /^404\/?$/.test(currentPath);
 
-const languageLinks = [
-  { code: "es", label: "ES", href: getRelativeLocaleUrl("es", path) },
-  { code: "en", label: "EN", href: getRelativeLocaleUrl("en", path) },
-] as const;
+const other = lang === "es" ? "en" : "es";
+const otherHref = getRelativeLocaleUrl(other, notFound ? "" : currentPath);
+const languageClass =
+  "px-2 py-2.5 text-sm text-foreground/60 transition hover:text-foreground focus-visible:text-foreground";
 
+// Every word in the bar opens a page, and the button goes to the contact box. The
+// home page is the services page. `parent` marks the entry a page belongs to when
+// the page itself isn't in the bar: a post is in the blog, /nube is a service.
 const pages = [
-  { to: "#services", label: t("nav.services") },
-  { to: "#cases", label: t("nav.cases") },
-  { to: "#about", label: t("nav.about") },
-  { to: "blog", label: t("nav.blog") },
-];
+  { to: "", label: t("nav.services"), parent: /^nube(\/|$)/ },
+  { to: "experience", label: t("nav.experience") },
+  { to: "blog", label: t("nav.blog"), parent: /^blog\/./ },
+].map(({ parent, ...page }) => ({
+  ...page,
+  current: parent?.test(currentPath) ? ({ "aria-current": "true" } as const) : {},
+}));
+
+// Every page ends in a contact box of its own, except the 404.
+const contactHref = notFound
+  ? `${getRelativeLocaleUrl(lang, "")}#contact`
+  : "#contact";
 ---
 
 <header
@@ -46,39 +56,19 @@ const pages = [
       </div>
     </Link>
 
-    <div
-      role="group"
-      aria-label={t("nav.language")}
-      class="ml-auto flex items-center text-sm md:mr-2"
+    {/* Only the other language is offered. On a phone it stays in the bar, next
+        to the menu button; from `md` up it comes after the links, so the order is
+        the same with a keyboard. */}
+    <a
+      href={otherHref}
+      data-astro-prefetch
+      lang={other}
+      hreflang={other}
+      aria-label={t(`nav.languages.${other}`)}
+      class={`ml-auto md:hidden ${languageClass}`}
     >
-      {
-        languageLinks.map(({ code, label, href }, i) => (
-          <>
-            {i > 0 && (
-              <span class="text-foreground/20" aria-hidden="true">
-                |
-              </span>
-            )}
-            <a
-              href={href}
-              data-astro-prefetch
-              lang={code}
-              hreflang={code}
-              aria-label={t(`nav.languages.${code}`)}
-              aria-current={code === lang ? "true" : undefined}
-              class:list={[
-                "px-2 py-2 transition hover:text-foreground focus-visible:text-foreground",
-                code === lang
-                  ? "font-medium text-foreground"
-                  : "text-foreground/60",
-              ]}
-            >
-              {label}
-            </a>
-          </>
-        ))
-      }
-    </div>
+      {other.toUpperCase()}
+    </a>
 
     {/* Below `md` the page links sit in a dropdown under the header. It's a
         native popover: the button opens it without JS, and Escape or a click
@@ -97,14 +87,15 @@ const pages = [
     <div
       id="site-menu"
       popover
-      class="top-[calc(3.5rem+1px)] bottom-auto m-0 w-full overflow-visible border-0 border-b border-foreground/10 bg-background p-0 text-foreground md:static md:flex md:w-auto md:items-center md:gap-5 md:border-b-0 md:bg-transparent md:text-sm"
+      class="top-[calc(3.5rem+1px)] bottom-auto m-0 w-full overflow-visible border-0 border-b border-foreground/10 bg-background p-0 text-foreground md:static md:ml-auto md:flex md:w-auto md:items-center md:gap-7 md:border-b-0 md:bg-transparent md:text-sm"
     >
       {
-        pages.map(({ to, label }) => (
+        pages.map(({ to, label, current }) => (
           <Link
             {to}
+            {...current}
             data-astro-prefetch
-            class="block px-6 py-3.5 text-foreground/60 transition -outline-offset-2 hover:text-foreground focus-visible:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground md:px-0 md:py-2 md:outline-offset-2"
+            class="block px-6 py-3.5 text-foreground/60 transition -outline-offset-2 hover:text-foreground focus-visible:text-foreground aria-[current]:font-medium aria-[current]:text-foreground md:px-0 md:py-2 md:outline-offset-2"
           >
             {label}
           </Link>
@@ -112,20 +103,31 @@ const pages = [
       }
       {/* Outlined, not filled: the filled button is the WhatsApp one in each
           section. */}
-      <Link
-        to="#contact"
+      <a
+        href={contactHref}
         class="mx-6 mt-2 mb-5 block rounded-lg border-2 border-foreground/15 px-4 py-2.5 text-center font-medium text-foreground/80 transition hover:border-foreground/30 hover:text-foreground focus-visible:border-foreground/30 focus-visible:text-foreground md:m-0 md:py-1"
       >
         {t("nav.contact")}
-      </Link>
+      </a>
     </div>
+
+    <a
+      href={otherHref}
+      data-astro-prefetch
+      lang={other}
+      hreflang={other}
+      aria-label={t(`nav.languages.${other}`)}
+      class={`-mr-2 hidden md:block ${languageClass}`}
+    >
+      {other.toUpperCase()}
+    </a>
   </nav>
 </header>
 
 <script>
-  // Most links go to a section of the home page. When you're already there no
-  // page loads, so the phone menu has to be closed by hand. Re-run on every
-  // page-load because the ClientRouter swaps the DOM.
+  // Contact goes to a box on the same page, so no page loads and the phone menu has
+  // to be closed by hand. Re-run on every page-load because the ClientRouter swaps
+  // the DOM.
   document.addEventListener("astro:page-load", () => {
     const menu = document.getElementById("site-menu");
     menu?.addEventListener("click", (event) => {

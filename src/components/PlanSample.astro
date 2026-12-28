@@ -1,0 +1,60 @@
+---
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// The plan a company gets before moving to the cloud, for a made-up one. It opens
+// with what happens if the server fails today and then goes system by system. The
+// tags follow the case drawings: filled is what moves, dashed is what is not
+// decided. Texts under plan in src/i18n/ui.ts.
+const tags = {
+  now: "border-foreground bg-foreground text-background",
+  move: "border-primary-ink bg-primary-ink text-background",
+  ask: "border-dashed border-primary-ink text-foreground",
+  stay: "border-foreground/25 text-foreground/70",
+} as const;
+
+const rows = [
+  { key: "backups", tag: "now" },
+  { key: "system", tag: "move" },
+  { key: "folder", tag: "move" },
+  { key: "accounting", tag: "ask" },
+  { key: "email", tag: "stay" },
+  { key: "printers", tag: "stay" },
+] as const;
+---
+
+<figure class="min-w-0 wrap-break-word">
+  <div
+    class="rounded-sm border border-foreground/10 bg-white px-5 py-6 shadow-[0_18px_40px_-24px_rgb(14_15_16/0.35)] sm:px-7 sm:py-7"
+  >
+    <div class="flex items-center justify-between gap-4 border-b-2 border-foreground pb-3">
+      <p class="text-lg font-semibold tracking-tight">{t("plan.title")}</p>
+      <img src="/damian-lightbg.svg" alt="" class="w-6" />
+    </div>
+
+    <p class="mt-5 text-sm font-medium text-primary-ink">{t("plan.today.label")}</p>
+    <p class="mt-1 text-pretty text-lg/snug font-medium">{t("plan.today.text")}</p>
+
+    <ul class="mt-5 border-t border-foreground/10">
+      {
+        rows.map(({ key, tag }) => (
+          <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1.5 border-b border-foreground/10 py-3 last:border-b-0 last:pb-0">
+            <div class="min-w-0 flex-1 basis-40">
+              <p class="font-medium leading-snug">{t(`plan.${key}.title`)}</p>
+              <p class="mt-0.5 text-pretty text-sm text-foreground/70">{t(`plan.${key}.why`)}</p>
+            </div>
+            <p class:list={["shrink-0 rounded-md border-[1.5px] px-2 py-0.5 text-sm font-medium", tags[tag]]}>
+              {t(`plan.${tag}`)}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 border-t border-foreground/10 pt-4 text-pretty text-sm text-foreground/70">
+      {t("plan.next")}
+    </p>
+  </div>
+  <figcaption class="mt-4 text-sm text-foreground/60">{t("plan.note")}</figcaption>
+</figure>

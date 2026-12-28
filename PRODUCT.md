@@ -9,9 +9,10 @@ web
 ## Users
 
 **Primary:** the general manager, technology manager or owner of an Ecuadorian
-company of 10 to 100 people that depends on its own software. They either use
-AWS without clear control of costs and security, or still run on servers in the
-office. Many are not technical and arrive from a phone. Their job is to find out
+company of 10 to 100 people that depends on its software, their own or bought.
+There are two starting points. Some have a server in the office and know nothing
+about the cloud: someone in IT says it can be done and they are not sure. Others
+already use AWS without clear control of costs and security. Many are not technical and arrive from a phone. Their job is to find out
 whether this person can help them, and to get in touch.
 
 **Secondary:** software shops without a cloud specialist.
@@ -34,9 +35,13 @@ covers how the software behaves and not only the servers it runs on.
 
 ## Operating Context
 
-- Services: AWS review (the starting point: read-only access, a clear report,
-  fixed scope and price agreed beforehand), migration to AWS in stages, and
-  monthly support.
+- Services: two starting points, both with fixed scope and price agreed
+  beforehand. "Should you move to the cloud?" (a conversation and a look at the
+  server, then a two-page plan in plain words; the answer can be "not yet") and
+  the AWS review (read-only access, then a report). After either one, migration
+  to AWS in stages and monthly support.
+- On `/nube` the client's IT team is an ally: I work with them and they stay in
+  charge of the day to day.
 - How an engagement goes: conversation, review, proposal with scope, timeline
   and price, then implementation in stages with documentation.
 - WhatsApp links open with a prefilled message in the page's language.
@@ -46,22 +51,26 @@ covers how the software behaves and not only the servers it runs on.
 
 - Static Astro site. Spanish is the default and English lives under `/en/`, with
   the same sections and content in both.
-- Pages: home (services), `/experience`, `/blog` with case studies.
+- Pages: home (services), `/nube` (companies not on the cloud yet), `/experience`, `/blog` with case studies.
 - "Cloud Architect" is the service on offer, not a position held. The jobs keep
   their real titles.
 - No promises of 24/7 support, guaranteed savings or legal compliance.
 - No prices on the site yet.
+- Say what the cloud does not fix: it does not bring the power back in the
+  office, it does not speed up a slow program by itself and it is not always
+  cheaper.
+- Bought software depends on what the vendor allows. Scanning paper documents is
+  not offered, only where to store them and who can see them.
+- There is no real office-to-cloud migration to show, so never say or suggest
+  that there is one.
 - Case studies from past employers stay anonymous ("a logistics company") and
   are labelled as work done as an employee, not as cloud projects or independent
   clients.
 - Example scenarios with made-up companies are allowed only when they are
   visibly labelled as examples. The current two are temporary.
-- **Not to publish yet:** the services version goes live only when Damián says
-  so.
 
 **Undecided:**
 
-- When the site can go live.
 - Whether the home page may mention production AWS experience. For now it does
   not, and the detail stays on `/experience`.
 - When prices can be shown.

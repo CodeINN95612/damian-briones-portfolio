@@ -27,7 +27,7 @@ template is in `.claude/rules/case-studies.md`.
 - **Specific, not plain.** The site should not look like a template, but taking
   the structure out makes it worse: keep the lines, columns and icons that help
   someone scan. What makes a section mine is showing the real thing: the sample
-  report (`ReportSample.astro`), the case drawings (`*Diagram.astro`, with the
+  report and plan (`ReportSample.astro`, `PlanSample.astro`), the drawings (`*Diagram.astro`, with the
   strokes in `src/lib/drawing.ts`) and the timeline on `/experience`. Leave out
   pulsing dots, short accent lines under titles and 01/02/03 labels.
 - **Text links.** `.link` (`global.css`) is for case study titles and links inside

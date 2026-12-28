@@ -50,18 +50,29 @@ export function personSchema(lang: ValidLanguage, site: URL) {
   };
 }
 
-/** One schema.org Service per service on the home page, with the same text. */
-export function servicesSchema(lang: ValidLanguage, site: URL) {
-  const { review, migration, support } = ui[lang].services;
-  return [review, migration, support].map(({ title, text }) => ({
+const services = ["cloud", "review", "migration", "support"] as const;
+
+/** One schema.org Service, with the text of the home page. */
+export function serviceSchema(
+  lang: ValidLanguage,
+  site: URL,
+  service: (typeof services)[number],
+) {
+  const { title, text } = ui[lang].services[service];
+  return {
     "@type": "Service",
     name: title,
     serviceType: title,
     description: text,
-    url: `${pageUrl(lang)}#services`,
+    // The cloud service has its own page.
+    url: service === "cloud" ? pageUrl(lang, "nube") : `${pageUrl(lang)}#services`,
     provider: { "@id": personId(site) },
     areaServed: { "@type": "Country", name: "Ecuador" },
-  }));
+  };
+}
+
+export function servicesSchema(lang: ValidLanguage, site: URL) {
+  return services.map((service) => serviceSchema(lang, site, service));
 }
 
 export function websiteSchema(lang: ValidLanguage, site: URL) {

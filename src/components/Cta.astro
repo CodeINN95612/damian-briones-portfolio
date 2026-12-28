@@ -4,8 +4,17 @@ import { profile } from "../data/profile";
 import { whatsappUrl } from "../lib/whatsapp";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
+interface Props {
+  /** A page can ask its own question; the default is the home page's. */
+  title?: string;
+  text?: string;
+  /** Which WhatsApp message to open with (see src/lib/whatsapp.ts). */
+  message?: Parameters<typeof whatsappUrl>[1];
+}
+
 const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
+const { title = t("cta.title"), text = t("cta.text"), message } = Astro.props;
 ---
 
 {/* On a phone the drawing runs along the top of the box, so the text starts
@@ -18,15 +27,15 @@ const t = useTranslations(lang);
       id="cta-title"
       class="mx-auto max-w-xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
     >
-      {t("cta.title")}
+      {title}
     </h2>
     <p class="mx-auto mt-4 max-w-md text-balance text-foreground/70">
-      {t("cta.text")}
+      {text}
     </p>
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
       <a
-        href={whatsappUrl(lang)}
+        href={whatsappUrl(lang, message)}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 rounded-lg border-2 border-primary-ink bg-primary-ink px-5 py-3 text-sm font-medium text-background transition hover:border-foreground hover:bg-foreground focus-visible:border-foreground focus-visible:bg-foreground"

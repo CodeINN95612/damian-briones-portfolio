@@ -1,14 +1,16 @@
 ---
+import Icon from "./Icon.astro";
+import Link from "./Link.astro";
+import PlanSample from "./PlanSample.astro";
 import ReportSample from "./ReportSample.astro";
+import ServiceStart from "./ServiceStart.astro";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
 const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 
-// The review is the starting point, so it leads, says what it takes and shows
-// what you get. The other two are what may come after. Keys under services in
-// src/i18n/ui.ts.
-const reviewFacts = ["need", "get", "terms"] as const;
+// Two ways to start, depending on where the system is today, and the two services
+// that may come after. Keys under services in src/i18n/ui.ts.
 const others = ["migration", "support"] as const;
 ---
 
@@ -23,28 +25,31 @@ const others = ["migration", "support"] as const;
       </p>
     </div>
 
-    <div class="reveal mt-12 grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 wrap-break-word md:grid-cols-[1fr_1.2fr]">
-      <div>
-        <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl">
-          {t("services.review.title")}
-        </h3>
-        <p class="mt-3 text-pretty text-foreground/80 sm:text-lg">
-          {t("services.review.text")}
-        </p>
-        <dl class="mt-7 flex flex-col gap-4">
-          {
-            reviewFacts.map((key) => (
-              <div>
-                <dt class="font-medium">{t(`services.review.${key}.label`)}</dt>
-                <dd class="mt-0.5 text-pretty text-foreground/70">
-                  {t(`services.review.${key}.text`)}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-      <ReportSample />
+    <div class="reveal mt-12">
+      <ServiceStart service="cloud">
+        <PlanSample />
+        <Link
+          slot="after"
+          to="nube"
+          data-astro-prefetch
+          class="link group mt-7 inline-flex items-center gap-2 py-1"
+        >
+          {t("services.cloud.more")}
+          <Icon
+            name="arrowRight"
+            class="size-4 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+          />
+        </Link>
+      </ServiceStart>
+    </div>
+
+    <div
+      id="review"
+      class="reveal mt-14 scroll-mt-14 border-t border-foreground/10 pt-12"
+    >
+      <ServiceStart service="review">
+        <ReportSample />
+      </ServiceStart>
     </div>
 
     <div

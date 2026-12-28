@@ -9,7 +9,8 @@ const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const pages = [
-  { to: "#services", label: t("nav.services") },
+  { to: "", label: t("nav.services") },
+  { to: "nube", label: t("nav.cloud") },
   { to: "#cases", label: t("nav.cases") },
   { to: "#about", label: t("nav.about") },
   { to: "experience", label: t("nav.experience") },

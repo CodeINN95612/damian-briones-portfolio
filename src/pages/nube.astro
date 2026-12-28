@@ -1,0 +1,146 @@
+---
+import Layout from "../layouts/Layout.astro";
+import About from "../components/About.astro";
+import Cta from "../components/Cta.astro";
+import Icon from "../components/Icon.astro";
+import Link from "../components/Link.astro";
+import OutageDiagram from "../components/OutageDiagram.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PlanSample from "../components/PlanSample.astro";
+import ServiceStart from "../components/ServiceStart.astro";
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+import {
+  breadcrumbSchema,
+  pageUrl,
+  personSchema,
+  serviceSchema,
+} from "../lib/seo";
+import { whatsappUrl } from "../lib/whatsapp";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+const site = Astro.site!;
+
+// For the manager of a company that has a server in the office and does not use
+// the cloud. No AWS service names here: that is in the case studies. Texts under
+// cloudPage in src/i18n/ui.ts.
+const problems = [
+  "slow",
+  "backup",
+  "server",
+  "branches",
+  "knowledge",
+  "paper",
+] as const;
+const questions = [
+  "internet",
+  "cost",
+  "data",
+  "back",
+  "bought",
+  "team",
+] as const;
+
+const h2 = "text-balance text-3xl font-semibold tracking-tight sm:text-4xl";
+---
+
+<Layout
+  title={t("cloudPage.seoTitle")}
+  description={t("cloudPage.seo")}
+  schema={[
+    personSchema(lang, site),
+    serviceSchema(lang, site, "cloud"),
+    breadcrumbSchema([
+      { name: t("nav.home"), url: pageUrl(lang) },
+      { name: t("cloudPage.title"), url: pageUrl(lang, "nube") },
+    ]),
+  ]}
+>
+  <div
+    class="mx-auto flex w-full max-w-[59rem] flex-col gap-24 px-6 pt-16 pb-24 wrap-break-word"
+  >
+    <div>
+      <PageHeader title={t("cloudPage.title")} text={t("cloudPage.text")} />
+      <a
+        href={whatsappUrl(lang, "cloud")}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-7 inline-flex items-center gap-2 rounded-lg border-2 border-primary-ink bg-primary-ink px-5 py-3 text-sm font-medium text-background transition hover:border-foreground hover:bg-foreground focus-visible:border-foreground focus-visible:bg-foreground"
+      >
+        <Icon name="whatsapp" class="size-4" />
+        {t("cloudPage.whatsapp")}
+        <span class="sr-only">{t("a11y.newTab")}</span>
+      </a>
+    </div>
+
+    <section>
+      <div class="reveal">
+        <h2 class={h2}>{t("cloudPage.outage.title")}</h2>
+        <p class="mt-4 max-w-xl text-pretty text-foreground/80 sm:text-lg">
+          {t("cloudPage.outage.text")}
+        </p>
+      </div>
+      <div class="reveal mt-10"><OutageDiagram /></div>
+    </section>
+
+    <section>
+      <h2 class={`reveal ${h2}`}>{t("cloudPage.problems.title")}</h2>
+      <ul class="mt-10 border-t border-foreground/10">
+        {
+          problems.map((key) => (
+            <li class="reveal grid gap-x-16 gap-y-2 border-b border-foreground/10 py-6 md:grid-cols-[1fr_1.5fr]">
+              <h3 class="text-balance text-lg/snug font-semibold tracking-tight">
+                {t(`cloudPage.problems.${key}.title`)}
+              </h3>
+              <p class="max-w-xl text-pretty text-foreground/80">
+                {t(`cloudPage.problems.${key}.text`)}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class={`reveal ${h2}`}>{t("cloudPage.offer")}</h2>
+      <div class="reveal mt-10">
+        <ServiceStart service="cloud" heading={false}>
+          <PlanSample />
+          <p slot="after" class="mt-7">
+            <Link
+              to="blog/office-server-to-aws"
+              data-astro-prefetch
+              class="link inline-block py-1"
+            >
+              {t("cloudPage.example")}
+            </Link>
+          </p>
+        </ServiceStart>
+      </div>
+    </section>
+
+    <section>
+      <h2 class={`reveal ${h2}`}>{t("cloudPage.questions.title")}</h2>
+      <div class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+        {
+          questions.map((key) => (
+            <div class="reveal">
+              <h3 class="text-xl font-semibold tracking-tight">
+                {t(`cloudPage.questions.${key}.title`)}
+              </h3>
+              <p class="mt-2 max-w-md text-pretty text-foreground/80">
+                {t(`cloudPage.questions.${key}.text`)}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+  <About title={t("cloudPage.about")} stack={false} />
+  <Cta
+    title={t("cloudPage.cta.title")}
+    text={t("cloudPage.cta.text")}
+    message="cloud"
+  />
+</Layout>

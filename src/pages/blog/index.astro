@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import Cta from "../../components/Cta.astro";
 import Link from "../../components/Link.astro";
 import Icon from "../../components/Icon.astro";
 import PageHeader from "../../components/PageHeader.astro";
@@ -140,6 +141,7 @@ const filters = order
       </ul>
     </div>
   </div>
+  <Cta />
 </Layout>
 
 <script>

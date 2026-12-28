@@ -5,8 +5,15 @@ import { profile, technologies } from "../data/profile";
 import { getJobs, totalYears } from "../lib/experience";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
+interface Props {
+  title?: string;
+  /** Leave the technologies out for a reader who does not know them. */
+  stack?: boolean;
+}
+
 const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
+const { title = t("about.title"), stack = true } = Astro.props;
 
 const years = String(totalYears(await getJobs(lang)));
 
@@ -26,7 +33,7 @@ const linkClass =
   >
     <div class="reveal">
       <h2 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-        {t("about.title")}
+        {title}
       </h2>
     </div>
 
@@ -69,12 +76,14 @@ const linkClass =
         }
       </ul>
 
-      <p
-        class="mt-6 border-t border-foreground/10 pt-5 font-mono text-xs/relaxed text-foreground/60"
-      >
-        <span class="sr-only">{t("experience.stack")}:</span>
-        {technologies.join("\u00a0· ")}
-      </p>
+      {
+        stack && (
+          <p class="mt-6 border-t border-foreground/10 pt-5 font-mono text-xs/relaxed text-foreground/60">
+            <span class="sr-only">{t("experience.stack")}:</span>
+            {technologies.join("\u00a0· ")}
+          </p>
+        )
+      }
     </div>
   </div>
 </section>

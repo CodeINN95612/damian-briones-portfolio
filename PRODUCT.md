@@ -97,8 +97,7 @@ covers how the software behaves and not only the servers it runs on.
 - **Brand assets:** monogram in `public/damian-*.svg`, portrait in
   `src/assets/personal.jpg`, line drawing in `public/lines-bg.svg`, colours in
   `src/styles/global.css`, Outfit and JetBrains Mono in `astro.config.mjs`.
-- **Out of date:** `public/cv.pdf` lists Logiztik as the current job and mentions
-  neither MikMak nor AWS.
+- **CV:** `public/cv.pdf`, the version of December 5, 2026, in English.
 
 Not available, so never make them up: testimonials, independent clients, real
 cloud case studies, an AWS certification (only once Damián confirms it), savings

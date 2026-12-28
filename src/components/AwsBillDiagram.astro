@@ -1,0 +1,80 @@
+---
+import { dashed, dots, flow } from "../lib/drawing";
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Before and after for the aws-bill-review case study. The columns are to scale
+// with the figures in the article (900 and 1,800 dollars). Filled is what
+// someone can explain; dashed is what nobody can. The four parts are drawn the
+// same size on purpose: the article does not say how much each one costs.
+const money = (value: number) =>
+  `$${value.toLocaleString(lang === "es" ? "es-EC" : "en-US", { useGrouping: "always" })}`;
+
+const parts = (["disks", "tests", "logs", "machines"] as const).map(
+  (key, i) => ({ label: t(`awsBill.${key}`), slice: 33 + i * 22, y: 8 + i * 44 }),
+);
+---
+
+{/* 340 wide, about the width of a phone (see OfficeServerDiagram). */}
+<div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+  <figure>
+    <svg
+      viewBox="0 0 340 240"
+      role="img"
+      aria-label={t("awsBill.beforeAlt")}
+      class="w-full max-w-md text-[13px] font-medium"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="40" y="120" width="104" height="88" rx="8" class="fill-primary-ink"></rect>
+      <text x="92" y="110" text-anchor="middle" class="fill-foreground text-[15px] font-semibold">{money(900)}</text>
+      <text x="92" y="230" text-anchor="middle" class="fill-foreground/70">{t("awsBill.yearAgo")}</text>
+
+      <rect x="196" y="120" width="104" height="88" rx="8" class="fill-primary-ink"></rect>
+      <rect x="197" y="33" width="102" height="82" rx="8" class="stroke-primary-ink" {...dashed}></rect>
+      <text x="248" y="85" text-anchor="middle" class="fill-primary-ink text-[30px] font-semibold">?</text>
+      <text x="248" y="22" text-anchor="middle" class="fill-foreground text-[15px] font-semibold">{money(1800)}</text>
+      <text x="248" y="230" text-anchor="middle" class="fill-foreground/70">{t("awsBill.now")}</text>
+    </svg>
+    <figcaption class="mt-4 max-w-sm text-pretty text-foreground/80">
+      <span class="font-medium text-foreground">{t("awsBill.before")}</span>{" "}
+      {t("awsBill.beforeText")}
+    </figcaption>
+  </figure>
+
+  <figure>
+    <svg
+      viewBox="0 0 340 240"
+      role="img"
+      aria-label={t("awsBill.afterAlt")}
+      class="w-full max-w-md text-[13px] font-medium"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="1" y="120" width="104" height="88" rx="8" class="fill-primary-ink"></rect>
+      <text x="53" y="22" text-anchor="middle" class="fill-foreground text-[15px] font-semibold">{money(1800)}</text>
+      <text x="53" y="230" text-anchor="middle" class="fill-foreground/70">{t("awsBill.now")}</text>
+      {
+        parts.map(({ label, slice, y }) => (
+          <>
+            <path d={`M105 ${slice + 9} C140 ${slice + 9} 138 ${y + 17} 172 ${y + 17}`} {...flow} />
+            <path d={`M105 ${slice + 14} C138 ${slice + 14} 140 ${y + 23} 172 ${y + 23}`} {...dots} />
+            <rect x="1" y={slice} width="104" height="18" rx="5" class="fill-primary-ink" />
+            <rect x="172" y={y} width="167" height="34" rx="8" class="fill-background stroke-foreground/40" stroke-width="1.5" />
+            <text x="186" y={y + 21.5} class="fill-foreground">
+              {label}
+            </text>
+          </>
+        ))
+      }
+    </svg>
+    <figcaption class="mt-4 max-w-sm text-pretty text-foreground/80">
+      <span class="font-medium text-foreground">{t("awsBill.after")}</span>{" "}
+      {t("awsBill.afterText")}
+    </figcaption>
+  </figure>
+</div>

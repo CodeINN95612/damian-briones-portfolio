@@ -24,9 +24,18 @@ template is in `.claude/rules/case-studies.md`.
   `aria-current`. Don't hand-write `/en/...` paths.
 - **Tailwind v4.** Colour tokens are in `src/styles/global.css`. Use
   `text-primary-ink` (not `text-primary`) for small primary-coloured text.
+- **Specific, not plain.** The site should not look like a template, but taking
+  the structure out makes it worse: keep the lines, columns and icons that help
+  someone scan. What makes a section mine is showing the real thing: the sample
+  report (`ReportSample.astro`), the case drawings (`*Diagram.astro`, with the
+  strokes in `src/lib/drawing.ts`) and the timeline on `/experience`. Leave out
+  pulsing dots, short accent lines under titles and 01/02/03 labels.
+- **Text links.** `.link` (`global.css`) is for case study titles and links inside
+  text. Too many on one page and none of them stands out.
 - **Scroll reveal:** add the `.reveal` class; `Layout.astro` adds `.is-visible`
-  once the element is on screen. The page uses the `ClientRouter`, so page
-  scripts must run on `astro:page-load`, not once at load.
+  once the element is on screen.
+- **Page scripts run on `astro:page-load`**, not once at load, because the pages
+  use the `ClientRouter`.
 - **Every page needs a `description`.** Pass `title` and `description` to
   `<Layout>`; `Seo.astro` does the rest (canonical, hreflang, Open Graph,
   JSON-LD). See the SEO section of the README.

@@ -2,7 +2,7 @@
 company: CloudStudio
 role: Junior Software Engineer
 summary: Banking software for credit unions in Ecuador.
-location: Remote · Ecuador
+location: Remote, Ecuador
 start: "2019-08"
 end: "2023-07"
 stack: [.NET, SQL, Entity Framework, DevExpress, Silverlight]

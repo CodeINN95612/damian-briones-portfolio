@@ -8,7 +8,7 @@ company: "Made-up distributor"
 card:
   problem: "Inventory and invoicing run on a single server in the office. If the power goes out or a disk fails, the company cannot sell."
   action: "I would get the backups out of the office first. Then I would build a copy on AWS, test it with the users, and only then make the switch."
-  result: "The system out of the office, backups that have been restored at least once, and a way back if something goes wrong."
+  result: "You should end up with the system out of the office, backups that have been restored at least once, and a way back if something goes wrong."
 ---
 
 ## The scenario

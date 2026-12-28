@@ -39,6 +39,31 @@
   }
 }
 
+/* Links in the page: blue with a gold underline that darkens on hover and focus.
+   Links in Markdown text (.prose) look the same. */
+@layer components {
+  .link,
+  .prose a {
+    font-weight: 500;
+    color: var(--color-primary-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s;
+  }
+
+  :is(h2, h3) > .link {
+    font-weight: inherit;
+    text-underline-offset: 5px;
+  }
+
+  .link:is(:hover, :focus-visible),
+  .prose a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
+}
+
 /* Long text that comes from Markdown: blog posts and the job descriptions.
    About 75 characters per line, with more space above a heading than below. */
 @layer components {
@@ -104,23 +129,6 @@
     strong {
       font-weight: 600;
       color: var(--color-foreground);
-    }
-
-    a {
-      font-weight: 500;
-      color: var(--color-primary-ink);
-      text-decoration: underline;
-      text-decoration-color: color-mix(
-        in oklab,
-        var(--color-primary) 40%,
-        transparent
-      );
-      text-underline-offset: 4px;
-      transition: text-decoration-color 0.15s;
-    }
-
-    a:is(:hover, :focus-visible) {
-      text-decoration-color: var(--color-primary-ink);
     }
 
     /* JetBrains Mono runs larger than Outfit at the same size. */

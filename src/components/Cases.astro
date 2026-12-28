@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import Icon from "./Icon.astro";
 import Link from "./Link.astro";
+import AwsBillDiagram from "./AwsBillDiagram.astro";
+import OfficeServerDiagram from "./OfficeServerDiagram.astro";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
 const lang = useCurrentLanguage(Astro.currentLocale);
@@ -24,42 +25,37 @@ const cases = (
   );
 
 // Made-up scenarios never mix with the real cases: they get their own heading,
-// and their labels say "would". A group without cases isn't shown.
+// and the note under each title says it is an example. A group without cases isn't
+// shown.
 const groups = [
   {
     title: t("cases.exampleTitle"),
     intro: t("cases.exampleIntro"),
     note: t("cases.example"),
-    labels: {
-      problem: t("cases.problem"),
-      action: t("cases.exampleAction"),
-      result: t("cases.exampleResult"),
-    },
     items: cases.filter(({ example }) => example),
   },
   {
     title: t("cases.title"),
     intro: t("cases.intro"),
     note: t("cases.asEmployee"),
-    labels: {
-      problem: t("cases.problem"),
-      action: t("cases.action"),
-      result: t("cases.result"),
-    },
     items: cases.filter(({ example }) => !example),
   },
 ].filter(({ items }) => items.length > 0);
 
-const parts = ["problem", "action", "result"] as const;
+// The drawing that goes under an example case, by slug.
+const diagrams: Record<string, typeof OfficeServerDiagram> = {
+  "office-server-to-aws": OfficeServerDiagram,
+  "aws-bill-review": AwsBillDiagram,
+};
 ---
 
 {
   groups.length > 0 && (
     <section
       id="cases"
-      class="flex w-full scroll-mt-24 flex-col gap-20 px-6 pb-24"
+      class="flex w-full scroll-mt-20 flex-col gap-24 px-6 pb-24"
     >
-      {groups.map(({ title: heading, intro, note, labels, items }) => (
+      {groups.map(({ title: heading, intro, note, items }) => (
         <div class="mx-auto w-full max-w-4xl">
           <div class="reveal">
             <h2 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -68,50 +64,47 @@ const parts = ["problem", "action", "result"] as const;
             <p class="mt-4 max-w-lg text-pretty text-foreground/70">{intro}</p>
           </div>
 
-          <ul class="mt-12 grid gap-6 md:grid-cols-2">
-            {items.map(({ slug, title, company, card }, i) => (
-              // The title is the link and its ::after covers the card, so the
-              // whole card is clickable but a screen reader only hears the title.
-              <li
-                class="reveal group relative flex flex-col rounded-2xl border border-foreground/10 p-6 transition duration-300 hover:border-primary/40 hover:shadow-[0_12px_32px_-16px_rgb(14_15_16/0.25)] has-focus-visible:border-primary/40 has-focus-visible:shadow-[0_12px_32px_-16px_rgb(14_15_16/0.25)]"
-                style={`--i: ${i + 1}`}
-              >
-                {company && (
-                  <p class="text-xs text-foreground/60">
-                    {company}
-                    <span aria-hidden="true" class="mx-1.5">·</span>
-                    {note}
-                  </p>
-                )}
-                <div class="mt-2 flex items-start justify-between gap-4">
-                  <h3 class="text-balance text-lg font-semibold tracking-tight transition-colors duration-300 group-hover:text-primary-ink group-has-focus-visible:text-primary-ink">
-                    <Link
-                      to={`blog/${slug}`}
-                      data-astro-prefetch
-                      class="after:absolute after:inset-0 after:rounded-2xl"
-                    >
-                      {title}
-                    </Link>
-                  </h3>
-                  <Icon
-                    name="arrowRight"
-                    class="mt-1 size-5 text-foreground/30 transition duration-300 group-hover:translate-x-1 group-hover:text-primary group-has-focus-visible:translate-x-1 group-has-focus-visible:text-primary"
-                  />
-                </div>
-                <dl class="mt-5 flex flex-col gap-4 border-t border-foreground/10 pt-5 text-sm">
-                  {parts.map((part) => (
-                    <div>
-                      <dt class="font-medium text-primary-ink">
-                        {labels[part]}
-                      </dt>
-                      <dd class="mt-1 text-pretty text-foreground/70">
-                        {card[part]}
-                      </dd>
+          <ul class="mt-10 flex flex-col gap-16">
+            {items.map(({ slug, title, company, card, example }) => {
+              const Diagram = diagrams[slug];
+              return (
+                // The title is the link and its ::after covers the whole case, so
+                // all of it is clickable but a screen reader only hears the title.
+                <li class="reveal group relative grid gap-x-16 gap-y-3 md:grid-cols-[1fr_1.5fr]">
+                  <div>
+                    <h3 class="text-balance text-xl font-semibold tracking-tight">
+                      <Link to={`blog/${slug}`} data-astro-prefetch class="link after:absolute after:inset-0 group-hover:decoration-current">
+                        {title}
+                      </Link>
+                    </h3>
+                    {company && (
+                      <p class="mt-2 text-sm text-foreground/60">
+                        {company}. {note}.
+                      </p>
+                    )}
+                  </div>
+                  {/* A real case opens with how it ended, in large text. An example
+                      has no result, so it reads in order and ends with what the
+                      client should have. */}
+                  <div class="flex max-w-xl flex-col gap-3 text-pretty text-foreground/80">
+                    {!example && (
+                      <p class="mb-1 text-2xl/[1.25] font-medium tracking-tight text-foreground sm:text-[1.75rem]/[1.25]">
+                        {card.result}
+                      </p>
+                    )}
+                    <p>{card.problem}</p>
+                    <p>
+                      {card.action} {example && card.result}
+                    </p>
+                  </div>
+                  {Diagram && (
+                    <div class="mt-7 mb-6 md:col-span-2">
+                      <Diagram />
                     </div>
-                  ))}
-                </dl>
-              </li>
-            ))}
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}

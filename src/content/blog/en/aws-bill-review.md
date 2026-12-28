@@ -8,7 +8,7 @@ company: "Made-up software shop"
 card:
   problem: "The AWS bill doubled in a year, with almost the same clients. Nobody on the team is a specialist and nobody wants to touch anything."
   action: "I would review costs, security and backups with read-only access, and sort what I find by risk and by effort."
-  result: "A report that explains where the money goes, what the risks are and what to fix first. The changes are decided afterwards."
+  result: "You should end up with a report that explains where the money goes, what the risks are and what to fix first. The changes are decided afterwards."
 ---
 
 ## The scenario

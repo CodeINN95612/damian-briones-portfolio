@@ -17,7 +17,11 @@ skill, published register), in `es` and `en` with the same slug.
   so don't use it for an independent client.
 - **Optional:** `card` (`problem`, `action`, `result`), one to three short
   sentences each, using only what the article says. It puts the case on the home
-  page. `featured: true` puts it first.
+  page with no labels, so write full sentences. A real case opens with `result`
+  in large text, so make it one or two short sentences that work on their own. An
+  example reads in order and can have a drawing under it: a component listed in
+  `diagrams` in `Cases.astro`, showing only what the article says.
+  `featured: true` puts it first.
 
 ## Sections
 

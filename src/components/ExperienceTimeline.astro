@@ -1,6 +1,8 @@
 ---
+import Link from "./Link.astro";
 import { cn } from "../lib/utils";
 import { monthsBetween, type Job } from "../lib/experience";
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
 interface Props {
   jobs: Job[];
@@ -8,6 +10,9 @@ interface Props {
 }
 
 const { jobs, class: className } = Astro.props;
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
 
 // The bar spans the first job's start month to the build month; each job is a
 // segment placed and sized by its months.
@@ -17,6 +22,7 @@ const total = monthsBetween(first, now);
 const at = (date: Date) => ((monthsBetween(first, date) - 1) / total) * 100;
 
 const segments = [...jobs].reverse().map((job) => ({
+  slug: job.slug,
   company: job.data.company,
   current: job.current,
   left: at(job.data.start),
@@ -29,50 +35,53 @@ for (let year = first.getUTCFullYear() + 1; year <= now.getUTCFullYear(); year++
 }
 ---
 
-{/* Decorative: the same dates and companies are in the text next to it. */}
-<div aria-hidden="true" class={cn("reveal select-none", className)}>
-  <div class="relative hidden h-5 sm:block">
+{/* Each segment is a link to its job. On a phone the short jobs have no room for
+    their name, so every job gets its own row and the bars step down. From `md`
+    up they sit on one line. */}
+<nav aria-label={t("experience.timeline")} class={cn("reveal", className)}>
+  <ol class="relative md:h-11">
     {
-      segments.map(({ company, current, left, width }) => (
-        <span
-          class:list={[
-            "absolute bottom-1.5 truncate pr-2 font-mono text-[0.6875rem]",
-            current ? "font-medium text-foreground" : "text-foreground/60",
-          ]}
-          style={`left: ${left}%; width: ${width}%`}
+      segments.map(({ slug, company, current, left, width }, i) => (
+        <li
+          class="md:absolute md:inset-y-0 md:left-(--left) md:w-(--width)"
+          style={`--left: ${left}%; --width: ${width}%`}
         >
-          {company}
-        </span>
-      ))
-    }
-  </div>
-
-  <div class="relative h-2 rounded-full bg-foreground/5">
-    {
-      segments.map(({ current, left, width }, i) => (
-        <span
-          class:list={[
-            "timeline-grow absolute inset-y-0 rounded-full",
-            current ? "bg-primary" : "bg-secondary/45",
-          ]}
-          style={`left: calc(${left}% + 2px); width: calc(${width}% - 4px); --i: ${i}`}
-        >
-          {current && (
-            <span class="absolute top-1/2 -right-1 flex size-3 -translate-y-1/2">
-              <span class="absolute inset-0 rounded-full bg-accent/60 motion-safe:animate-ping" />
-              <span class="relative size-3 rounded-full border-2 border-background bg-accent" />
+          <Link
+            to={`experience#${slug}`}
+            class="group block py-2 text-sm md:py-1.5 md:pr-1"
+          >
+            <span
+              class:list={[
+                "block truncate transition group-hover:text-primary-ink group-hover:underline group-focus-visible:text-primary-ink group-focus-visible:underline underline-offset-4",
+                current ? "font-medium" : "text-foreground/70",
+              ]}
+            >
+              {company}
             </span>
-          )}
-        </span>
+            <span
+              class:list={[
+                "timeline-grow relative mt-2 ml-(--left) block h-2 w-(--width) rounded-full transition-colors group-hover:bg-primary-ink group-focus-visible:bg-primary-ink md:ml-0 md:w-full",
+                current ? "bg-primary" : "bg-secondary/45",
+              ]}
+              style={`--i: ${i}`}
+              aria-hidden="true"
+            >
+              {current && (
+                <span class="absolute top-1/2 -right-1 size-3 -translate-y-1/2 rounded-full border-2 border-background bg-accent" />
+              )}
+            </span>
+          </Link>
+        </li>
       ))
     }
-  </div>
+  </ol>
 
-  <div class="relative mt-2 h-4">
+  {/* The dates are in the text of each job. */}
+  <div class="relative mt-1.5 h-4" aria-hidden="true">
     {
       years.map(({ year, left }) => (
         <span
-          class="absolute -translate-x-1/2 font-mono text-[0.6875rem] text-foreground/60 tabular-nums"
+          class="absolute -translate-x-1/2 text-xs text-foreground/60 tabular-nums"
           style={`left: ${left}%`}
         >
           {year}
@@ -80,4 +89,4 @@ for (let year = first.getUTCFullYear() + 1; year <= now.getUTCFullYear(); year++
       ))
     }
   </div>
-</div>
+</nav>

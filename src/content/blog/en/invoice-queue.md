@@ -6,8 +6,8 @@ category: case-study
 company: "Logistics company"
 card:
   problem: "Accounting sent at least 800 documents a day with one button and waited hours for it to finish. If one failed, there was no way to know which ones had already gone out."
-  action: "I wrote a service that sends the emails in the background. A second small service updates the status of each invoice from its own result."
-  result: "The user clicks send and gets on with their day. Later they retry only what failed. No more duplicates."
+  action: "I wrote a service that sends the emails in the background. A second small service updates the status of each invoice from its own result. If something fails they retry only that, and there are no more duplicates."
+  result: "Accounting went from waiting hours to clicking send and getting on with their day."
 ---
 
 ## Context

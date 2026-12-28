@@ -17,7 +17,7 @@ const t = useTranslations(lang);
       headline and the WhatsApp button fit on the first screen. From `md` up it
       gets its own column and spans both rows. */}
   <div
-    class="m-auto grid w-full max-w-[59rem] grid-cols-[auto_1fr] items-center gap-x-5 gap-y-6 px-6 pt-8 pb-12 md:grid-cols-2 md:gap-x-10 md:py-16 lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-x-14"
+    class="m-auto grid w-full max-w-[59rem] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-6 px-6 pt-8 pb-12 md:grid-cols-2 md:gap-x-10 md:py-16 lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-x-14"
   >
     <div class="relative w-20 sm:w-28 md:row-span-2 md:w-full md:max-w-sm">
       <div
@@ -50,7 +50,7 @@ const t = useTranslations(lang);
     </div>
 
     <div class="col-span-2 flex flex-col items-start md:col-span-1 md:col-start-2 md:self-start">
-      <h1 class="text-balance text-4xl font-semibold tracking-tight sm:text-5xl/[1.08]">
+      <h1 class="wrap-break-word max-w-full text-balance text-4xl font-semibold tracking-tight sm:text-5xl/[1.08]">
         {t("hero.title")}
       </h1>
       <p class="mt-5 max-w-md text-pretty text-foreground/70">

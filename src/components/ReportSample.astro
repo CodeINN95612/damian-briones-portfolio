@@ -1,0 +1,45 @@
+---
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// What a review report looks like, with made-up findings and no figures. The
+// order is the one the aws-bill-review article explains: the serious risks, then
+// the easy savings, then what can wait. Texts under report in src/i18n/ui.ts.
+const groups = [
+  { title: t("report.first"), items: ["database", "backup"] },
+  { title: t("report.savings"), items: ["tests", "disks"] },
+  { title: t("report.later"), items: ["logs"] },
+] as const;
+---
+
+<figure class="min-w-0 wrap-break-word">
+  <div
+    class="rounded-sm border border-foreground/10 bg-white px-5 py-6 shadow-[0_18px_40px_-24px_rgb(14_15_16/0.35)] sm:px-7 sm:py-7"
+  >
+    <div class="flex items-center justify-between gap-4 border-b-2 border-foreground pb-3">
+      <p class="text-lg font-semibold tracking-tight">{t("report.title")}</p>
+      <img src="/damian-lightbg.svg" alt="" class="w-6" />
+    </div>
+    {
+      groups.map(({ title, items }) => (
+        <div class="mt-5">
+          <p class="text-sm font-medium text-primary-ink">{title}</p>
+          <ul>
+            {items.map((key) => (
+              <li class="border-b border-foreground/10 py-2.5 last:border-b-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 sm:flex-nowrap">
+                  <p class="min-w-0 flex-1 basis-32 text-pretty font-medium leading-snug">{t(`report.${key}.title`)}</p>
+                  <p class="shrink-0 text-sm text-foreground/60">{t(`report.${key}.work`)}</p>
+                </div>
+                <p class="mt-0.5 text-pretty text-sm text-foreground/70">{t(`report.${key}.why`)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption class="mt-4 text-sm text-foreground/60">{t("report.note")}</figcaption>
+</figure>

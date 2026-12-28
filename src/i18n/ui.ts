@@ -86,18 +86,59 @@ type i18nStrings = {
   cases: {
     title: string;
     intro: string;
-    problem: string;
-    action: string;
-    result: string;
     /** Marks a case that came out of a job, not an independent client. */
     asEmployee: string;
-    /** Made-up scenarios (`example: true`): their own block, labels and notice. */
+    /** Made-up scenarios (`example: true`): their own block, label and notice. */
     exampleTitle: string;
     exampleIntro: string;
     example: string;
-    exampleAction: string;
-    exampleResult: string;
     exampleNotice: string;
+  };
+  /** The before and after drawings of the office-server-to-aws case study. */
+  officeServer: {
+    office: string;
+    warehouse: string;
+    server: string;
+    app: string;
+    database: string;
+    files: string;
+    disk: string;
+    nightly: string;
+    daily: string;
+    before: string;
+    beforeText: string;
+    beforeAlt: string;
+    after: string;
+    afterText: string;
+    afterAlt: string;
+  };
+  /** The drawings of the aws-bill-review case study. */
+  awsBill: {
+    yearAgo: string;
+    now: string;
+    disks: string;
+    tests: string;
+    logs: string;
+    machines: string;
+    before: string;
+    beforeText: string;
+    beforeAlt: string;
+    after: string;
+    afterText: string;
+    afterAlt: string;
+  };
+  /** The sample report in the services section. Made-up findings. */
+  report: {
+    title: string;
+    first: string;
+    savings: string;
+    later: string;
+    database: { title: string; why: string; work: string };
+    backup: { title: string; why: string; work: string };
+    tests: { title: string; why: string; work: string };
+    disks: { title: string; why: string; work: string };
+    logs: { title: string; why: string; work: string };
+    note: string;
   };
   about: {
     title: string;
@@ -139,6 +180,8 @@ type i18nStrings = {
     all: string;
     stack: string;
     caseStudies: string;
+    /** Names the timeline, whose bars are links to each job. */
+    timeline: string;
   };
   blog: {
     title: string;
@@ -273,18 +316,82 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
     cases: {
       title: "Problemas reales que he resuelto",
       intro: "Muestran cómo busco la causa de un problema y la arreglo.",
-      problem: "Problema",
-      action: "Qué hice",
-      result: "Resultado",
       asEmployee: "Trabajo como empleado",
       exampleTitle: "Cómo abordaría un caso en la nube",
       exampleIntro:
         "Son escenarios de ejemplo con empresas ficticias. Muestran cómo trabajaría con un sistema como el tuyo.",
       example: "Escenario de ejemplo",
-      exampleAction: "Qué haría",
-      exampleResult: "Qué debería quedar",
       exampleNotice:
         "Este es un escenario de ejemplo. La empresa es ficticia y no es un proyecto que haya hecho para un cliente. Muestra cómo lo abordaría.",
+    },
+    officeServer: {
+      office: "Oficina",
+      warehouse: "Bodega",
+      server: "Un solo servidor",
+      app: "Aplicación",
+      database: "Base de datos",
+      files: "Archivos",
+      disk: "Disco de respaldo",
+      nightly: "copia nocturna",
+      daily: "Copia diaria",
+      before: "Hoy.",
+      beforeText:
+        "Todo depende de un servidor, y el respaldo está conectado a él.",
+      beforeAlt:
+        "Antes: dos bodegas usan un solo servidor en la oficina, con la aplicación, la base de datos y los archivos. El respaldo es un disco conectado a ese servidor.",
+      after: "Después.",
+      afterText:
+        "Cada parte va por separado y las copias están fuera de la oficina.",
+      afterAlt:
+        "Después: la oficina y las dos bodegas usan la aplicación en AWS. La base de datos y los archivos están separados y se copian cada día.",
+    },
+    awsBill: {
+      yearAgo: "Hace un año",
+      now: "Ahora",
+      disks: "Discos sin máquina",
+      tests: "Pruebas de noche",
+      logs: "Logs sin caducidad",
+      machines: "Máquinas muy grandes",
+      before: "Hoy.",
+      beforeText: "La factura se duplicó y nadie sabe decir por qué.",
+      beforeAlt:
+        "Antes: hace un año la factura era de 900 dólares al mes y ahora es de 1.800. Nadie sabe explicar la diferencia.",
+      after: "Después de la revisión.",
+      afterText: "Cada parte tiene un nombre y la empresa decide qué arreglar.",
+      afterAlt:
+        "Después: la diferencia queda separada en partes con nombre. Por ejemplo, discos de máquinas que ya no existen, ambientes de prueba encendidos de noche, logs que no caducan y máquinas más grandes de lo necesario.",
+    },
+    report: {
+      title: "Revisión de AWS",
+      first: "Arreglar primero",
+      savings: "Ahorros fáciles",
+      later: "Puede esperar",
+      database: {
+        title: "La base de datos se puede alcanzar desde internet",
+        why: "Cualquiera puede intentar entrar a los datos de tus clientes.",
+        work: "Poco trabajo",
+      },
+      backup: {
+        title: "Nadie ha restaurado un respaldo",
+        why: "No sabemos si funciona hasta que se pruebe.",
+        work: "Algo de trabajo",
+      },
+      tests: {
+        title: "Los ambientes de prueba corren de noche",
+        why: "Pagas horas que nadie usa.",
+        work: "Poco trabajo",
+      },
+      disks: {
+        title: "Hay discos de máquinas que ya no existen",
+        why: "Se pagan cada mes. Primero confirmamos que nadie los necesita.",
+        work: "Poco trabajo",
+      },
+      logs: {
+        title: "Los logs se guardan para siempre",
+        why: "El costo sube despacio, pero no para.",
+        work: "Poco trabajo",
+      },
+      note: "Ejemplo de un informe. Los hallazgos son inventados.",
     },
     about: {
       title: "Entiendo la infraestructura y también la aplicación",
@@ -325,6 +432,7 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       all: "Ver experiencia completa",
       stack: "Tecnologías",
       caseStudies: "Casos de estudio",
+      timeline: "Ir a un trabajo",
     },
     blog: {
       title: "Blog",
@@ -390,9 +498,9 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
     hero: {
       name: "Damian Briones",
       tag: "Cloud Architect · AWS",
-      title: "AWS infrastructure that's secure, stable and not overpriced",
+      title: "AWS infrastructure that is secure, stable and not overpriced",
       subtitle:
-        "I'm Damian Briones. I help companies that run their own software get their cloud in order, or move to AWS without stopping the business.",
+        "I am Damian Briones. I help companies that run their own software get their cloud in order, or move to AWS without stopping the business.",
       location: "Quito, Ecuador",
       whatsapp: "Tell me about your project on WhatsApp",
       services: "See services",
@@ -456,18 +564,83 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
     cases: {
       title: "Real problems I have solved",
       intro: "They show how I look for the cause of a problem and fix it.",
-      problem: "Problem",
-      action: "What I did",
-      result: "Result",
       asEmployee: "Work as an employee",
       exampleTitle: "How I would handle a cloud case",
       exampleIntro:
         "These are example scenarios with made-up companies. They show how I would work on a system like yours.",
       example: "Example scenario",
-      exampleAction: "What I would do",
-      exampleResult: "What you should end up with",
       exampleNotice:
         "This is an example scenario. The company is made up and this is not a project I did for a client. It shows how I would approach it.",
+    },
+    officeServer: {
+      office: "Office",
+      warehouse: "Warehouse",
+      server: "A single server",
+      app: "App",
+      database: "Database",
+      files: "Files",
+      disk: "Backup disk",
+      nightly: "nightly copy",
+      daily: "Daily copy",
+      before: "Today.",
+      beforeText:
+        "Everything depends on one server, and the backup is plugged into it.",
+      beforeAlt:
+        "Before: two warehouses use a single server in the office, with the app, the database and the files. The backup is a disk plugged into that same server.",
+      after: "After.",
+      afterText:
+        "Each part runs on its own and the copies are outside the office.",
+      afterAlt:
+        "After: the office and the two warehouses use the app on AWS. The database and the files are separate, and both are copied every day.",
+    },
+    awsBill: {
+      yearAgo: "A year ago",
+      now: "Now",
+      disks: "Disks with no machine",
+      tests: "Test servers at night",
+      logs: "Logs that never expire",
+      machines: "Oversized machines",
+      before: "Today.",
+      beforeText: "The bill doubled and nobody can say why.",
+      beforeAlt:
+        "Before: a year ago the bill was 900 dollars a month and now it is 1,800. Nobody can explain the difference.",
+      after: "After the review.",
+      afterText: "Every part has a name and the company decides what to fix.",
+      afterAlt:
+        "After: the difference is split into parts with a name. For example, disks from machines that no longer exist, test environments running at night, logs that never expire and machines bigger than needed.",
+    },
+    report: {
+      title: "AWS review",
+      first: "Fix first",
+      savings: "Easy savings",
+      later: "Can wait",
+      database: {
+        title: "The database can be reached from the internet",
+        why: "Anyone can try to get into your client data.",
+        work: "Little work",
+      },
+      backup: {
+        title: "Nobody has ever restored a backup",
+        why: "We do not know if it works until someone tries.",
+        work: "Some work",
+      },
+      tests: {
+        title: "Test environments run at night",
+        why: "You pay for hours nobody uses.",
+        work: "Little work",
+      },
+      disks: {
+        title: "There are disks from machines that no longer exist",
+        why:
+          "You pay for them every month. First we confirm nobody needs them.",
+        work: "Little work",
+      },
+      logs: {
+        title: "Logs are kept forever",
+        why: "The cost goes up slowly, but it does not stop.",
+        work: "Little work",
+      },
+      note: "Example of a report. The findings are made up.",
     },
     about: {
       title: "I understand the infrastructure and the application too",
@@ -508,6 +681,7 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       all: "See full experience",
       stack: "Stack",
       caseStudies: "Case studies",
+      timeline: "Jump to a job",
     },
     blog: {
       title: "Blog",

@@ -7,7 +7,7 @@ Anything a hover reveals must also appear on keyboard focus.
 
 - **Mirror every hover cue on focus.** Wherever there's a `hover:` or
   `group-hover:` class, add the same `focus-visible:` / `group-focus-visible:`
-  class (title colour, arrow nudge, accent sweep, …).
+  class (title colour, arrow nudge, underline, …).
 - **Keep the focus ring.** `global.css` gives every `:focus-visible` element a
   2px primary outline. Never use `outline-none` / `outline-hidden` on anything
   focusable. The exception is `<main tabindex="-1">`, which is only a skip-link

@@ -8,7 +8,7 @@ company: "Distribuidora ficticia"
 card:
   problem: "El inventario y la facturación corren en un solo servidor en la oficina. Si se va la luz o falla un disco, la empresa no puede vender."
   action: "Primero sacaría los respaldos de la oficina. Después armaría una copia en AWS, la probaría con los usuarios y recién ahí haría el cambio."
-  result: "El sistema fuera de la oficina, respaldos que ya se restauraron al menos una vez y un camino de regreso si algo sale mal."
+  result: "Al final deberías tener el sistema fuera de la oficina, respaldos que ya se restauraron al menos una vez y un camino de regreso si algo sale mal."
 ---
 
 ## El escenario

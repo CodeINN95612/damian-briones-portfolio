@@ -6,8 +6,8 @@ category: case-study
 company: "Empresa de logística"
 card:
   problem: "Contabilidad enviaba por lo menos 800 documentos al día con un botón y esperaba horas a que terminara. Si uno fallaba, no había cómo saber cuáles ya habían salido."
-  action: "Escribí un servicio que envía los correos en segundo plano. Otro servicio pequeño actualiza el estado de cada factura según su propio resultado."
-  result: "El usuario le da a enviar y sigue con lo suyo. Después reintenta solo lo que falló. Ya no hay duplicados."
+  action: "Escribí un servicio que envía los correos en segundo plano. Otro servicio pequeño actualiza el estado de cada factura según su propio resultado. Si algo falla reintentan solo eso, y ya no hay duplicados."
+  result: "Contabilidad pasó de esperar horas a dar clic en enviar y seguir con lo suyo."
 ---
 
 ## Contexto

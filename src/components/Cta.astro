@@ -8,9 +8,11 @@ const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 
+{/* On a phone the drawing runs along the top of the box, so the text starts
+    below it. */}
 <section id="contact" class="w-full scroll-mt-24 px-6 pb-24" aria-labelledby="cta-title">
   <div
-    class="reveal relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-foreground/10 bg-[url('/lines-bg.svg')] bg-cover bg-right bg-no-repeat px-6 py-14 text-center sm:px-12 md:bg-bottom"
+    class="reveal relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-foreground/10 bg-[url('/lines-bg.svg')] bg-cover bg-right bg-no-repeat px-6 pt-28 pb-14 text-center sm:px-12 md:bg-bottom md:pt-14"
   >
     <h2
       id="cta-title"

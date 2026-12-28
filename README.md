@@ -24,7 +24,7 @@ guaranteed savings or legal compliance.
 | Page          | What it's for                                                                 |
 | :------------ | :---------------------------------------------------------------------------- |
 | `/`           | The services page: hero, common problems, services, how I work, case studies, about me and a contact call to action. The nav links to its sections (`#services`, `#cases`, `#about`, `#contact`). |
-| `/experience` | The longer story: one entry per job with the problems solved there, the stack and related posts. Linked from "About me" and the footer. |
+| `/experience` | The longer story: a timeline that links to each job, then one entry per job with the problems solved there, the stack and related posts. Linked from "About me" and the footer. |
 | `/blog`       | Case studies and writing, filterable by category.                             |
 
 `/experience` and each post end with the same contact call to action as the home
@@ -64,15 +64,15 @@ header and footer included. Blog, posts and experience put dates on the left
 │   ├── data/profile.ts      Contact details, asset paths and the technologies list
 │   ├── i18n/                UI strings (ui.ts) and language helpers
 │   ├── layouts/Layout.astro
-│   ├── lib/                 Helpers: experience.ts, seo.ts (URLs and schema.org data), whatsapp.ts
+│   ├── lib/                 Helpers: experience.ts, seo.ts (URLs and schema.org data), whatsapp.ts, drawing.ts (strokes of the case drawings)
 │   ├── pages/               index, experience, blog, 404, sitemap.xml, robots.txt
 │   │                        (English is generated under /en/)
 │   └── styles/global.css
 └── astro.config.mjs
 ```
 
-`Skills`, `Experience` and `BlogTeaser` are sections of the earlier home page.
-No page uses them now.
+`Skills`, `Experience` and `BlogTeaser` are sections of the earlier home page. No
+page uses them now.
 
 ## Content
 

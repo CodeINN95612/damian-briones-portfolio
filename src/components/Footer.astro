@@ -29,7 +29,7 @@ const contacts = [
 
 // Hover and focus share the same cue.
 const linkClass =
-  "inline-flex items-center gap-2 py-1.5 text-foreground/60 transition hover:text-foreground focus-visible:text-foreground";
+  "inline-flex items-center gap-2 py-1.5 wrap-anywhere text-foreground/60 transition hover:text-foreground focus-visible:text-foreground";
 ---
 
 <footer class="mt-auto w-full border-t border-foreground/10 px-6">
@@ -44,14 +44,8 @@ const linkClass =
           {t("footer.tagline")}
         </p>
         <p
-          class="mt-5 inline-flex items-center gap-1.5 rounded-full border border-accent/60 px-2.5 py-0.5 text-xs font-medium"
+          class="mt-5 inline-block rounded-full border border-accent/60 px-2.5 py-0.5 text-xs font-medium"
         >
-          <span class="relative flex size-1.5" aria-hidden="true">
-            <span
-              class="absolute inset-0 rounded-full bg-accent/60 motion-safe:animate-ping"
-            ></span>
-            <span class="relative size-1.5 rounded-full bg-accent"></span>
-          </span>
           {t("footer.available")}
         </p>
       </div>

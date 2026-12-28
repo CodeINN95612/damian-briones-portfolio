@@ -35,12 +35,14 @@ const pages = [
 >
   <nav
     aria-label={t("nav.main")}
-    class="group/nav mx-auto flex h-14 max-w-4xl items-center gap-3 md:gap-5"
+    class="group/nav @container mx-auto flex h-14 max-w-4xl items-center gap-3 md:gap-5"
   >
     <Link to="" data-astro-prefetch class="min-w-0 shrink-0 py-2">
       <div class="flex items-center justify-center gap-1.5 text-base font-bold sm:text-lg">
         <img src="/damian-lightbg.svg" alt="" class="w-6" />
-        {t("meta.title")}
+        {/* With a large text size on a phone there is no room for the name, so
+            only the logo stays and the menu button keeps its place. */}
+        <span class="sr-only @min-[16rem]:not-sr-only">{t("meta.title")}</span>
       </div>
     </Link>
 

@@ -2,7 +2,7 @@
 company: Logiztik Alliance Group
 role: Senior Software Engineer
 summary: Import and export logistics for Ecuador.
-location: Remote · Ecuador
+location: Remote, Ecuador
 start: "2023-08"
 end: "2025-08"
 stack: [.NET, SQL, Entity Framework, Docker, SAP, Azure DevOps, Next.js]

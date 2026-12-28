@@ -2,7 +2,7 @@
 company: MikMak (by Spins)
 role: Senior Software Engineer
 summary: Software de marketing y comercio para marcas.
-location: Remoto · EE. UU.
+location: Remoto, EE. UU.
 start: "2025-10"
 stack:
   [

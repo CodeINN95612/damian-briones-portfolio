@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Link from "../components/Link.astro";
+import PageHeader from "../components/PageHeader.astro";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
 const lang = useCurrentLanguage(Astro.currentLocale);
@@ -8,14 +9,15 @@ const t = useTranslations(lang);
 ---
 
 <Layout title={t("notFound.title")} noindex>
-  <div class="mx-auto w-full max-w-3xl px-6 py-24">
-    <h1 class="text-3xl font-bold text-primary">{t("notFound.title")}</h1>
-    <p class="mt-2 text-foreground/60">{t("notFound.text")}</p>
-    <Link
-      to=""
-      class="mt-8 inline-block text-sm font-medium text-primary-ink underline decoration-primary/40 underline-offset-4 transition hover:decoration-primary-ink focus-visible:decoration-primary-ink"
-    >
-      {t("notFound.home")}
-    </Link>
+  <div class="w-full px-6 py-16 md:py-24">
+    <div class="mx-auto max-w-4xl">
+      <PageHeader title={t("notFound.title")} text={t("notFound.text")} />
+      <Link
+        to=""
+        class="mt-8 inline-flex items-center rounded-lg border-2 border-foreground/15 px-5 py-3 text-sm font-medium text-foreground/80 transition hover:border-foreground/30 hover:text-foreground focus-visible:border-foreground/30 focus-visible:text-foreground"
+      >
+        {t("notFound.home")}
+      </Link>
+    </div>
   </div>
 </Layout>

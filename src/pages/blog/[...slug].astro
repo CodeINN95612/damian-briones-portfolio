@@ -1,7 +1,10 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import Cta from "../../components/Cta.astro";
+import Icon from "../../components/Icon.astro";
 import Link from "../../components/Link.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import { useTranslations, useCurrentLanguage } from "../../i18n/utils";
 import { defaultLanguage } from "../../i18n/lang";
 import { getJobs } from "../../lib/experience";
@@ -49,6 +52,7 @@ const url = pageUrl(lang, `blog/${slug}`);
   title={entry.data.title}
   description={entry.data.description}
   type="article"
+  noindex={entry.data.example}
   publishedTime={entry.data.pubDate}
   schema={[
     blogPostingSchema(lang, Astro.site!, { ...entry.data, url }),
@@ -59,50 +63,84 @@ const url = pageUrl(lang, `blog/${slug}`);
     ]),
   ]}
 >
-  <div class="mx-auto w-full max-w-3xl px-6 py-16">
-    <Link
-      to="blog"
-      data-astro-prefetch
-      class="text-sm text-foreground/60 transition hover:text-foreground"
-    >
-      &larr; {t("blog.back")}
-    </Link>
-
-    <article class="mt-8">
-      <time
-        datetime={entry.data.pubDate.toISOString()}
-        class="text-xs text-foreground/60"
+  <div class="w-full px-6 pt-10 pb-20 md:pt-12 md:pb-24">
+    <div class="mx-auto max-w-4xl">
+      <Link
+        to="blog"
+        data-astro-prefetch
+        class="group inline-flex items-center gap-2 py-2 text-sm text-foreground/60 transition hover:text-foreground focus-visible:text-foreground"
       >
-        {
-          entry.data.pubDate.toLocaleDateString(lang, {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-            timeZone: "UTC",
-          })
-        }
-      </time>
-      <h1 class="mt-1 text-3xl font-bold text-primary">{entry.data.title}</h1>
-      {
-        job && (
-          <p class="mt-3 text-sm text-foreground/60">
-            {t("blog.workedAt")}{" "}
-            <Link
-              to={`experience#${job.slug}`}
-              data-astro-prefetch
-              class="font-medium text-primary-ink underline decoration-primary/40 underline-offset-4 transition hover:decoration-primary-ink focus-visible:decoration-primary-ink"
+        <Icon
+          name="arrowRight"
+          class="size-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-1 group-focus-visible:-translate-x-1"
+        />
+        {t("blog.back")}
+      </Link>
+
+      <article class="mt-6">
+        <PageHeader title={entry.data.title} />
+
+        {/* Same columns as the experience page: when and where on the left, the
+            text on the right. */}
+        <div
+          class="mt-8 lg:mt-12 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10"
+        >
+          <div
+            class="flex flex-col gap-1 text-xs text-foreground/60 lg:sticky lg:top-24 lg:self-start"
+          >
+            <time
+              datetime={entry.data.pubDate.toISOString()}
+              class="font-mono text-foreground"
             >
-              {job.data.company}
-            </Link>
-          </p>
-        )
-      }
+              {
+                entry.data.pubDate.toLocaleDateString(lang, {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                  timeZone: "UTC",
+                })
+              }
+            </time>
+            {
+              job && (
+                <p>
+                  {t("blog.workedAt")}{" "}
+                  <Link
+                    to={`experience#${job.slug}`}
+                    data-astro-prefetch
+                    class="font-medium text-primary-ink underline decoration-primary/40 underline-offset-4 transition hover:decoration-primary-ink focus-visible:decoration-primary-ink"
+                  >
+                    {job.data.company}
+                  </Link>
+                </p>
+              )
+            }
+            {
+              entry.data.company && (
+                <p>
+                  {t(entry.data.example ? "cases.example" : "cases.asEmployee")}
+                  <span class="mx-1.5 lg:hidden" aria-hidden="true">·</span>
+                  <span class="lg:mt-1 lg:block">{entry.data.company}</span>
+                </p>
+              )
+            }
+          </div>
 
-      <div
-        class="mt-8 flex flex-col gap-4 leading-relaxed text-foreground/80 [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:ml-6 [&_li]:list-disc [&_strong]:text-foreground"
-      >
-        <Content />
-      </div>
-    </article>
+          <div class="mt-8 lg:mt-0">
+            {
+              entry.data.example && (
+                <p class="mb-8 max-w-[38rem] rounded-xl border border-accent/60 px-4 py-3 text-pretty text-sm text-foreground/80">
+                  {t("cases.exampleNotice")}
+                </p>
+              )
+            }
+            <div class="prose">
+              <Content />
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
+  <Cta />
 </Layout>

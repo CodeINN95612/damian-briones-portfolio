@@ -5,59 +5,53 @@ summary: Import and export logistics for Ecuador.
 location: Remote · Ecuador
 start: "2023-08"
 end: "2025-08"
-highlights:
-  - metric: "Resets → 0"
-    label: The SAP service accounting depended on froze and had to be reset by hand several times a week. A semaphore allowing one SAP login at a time fixed it for good.
-  - metric: "Months → config"
-    label: Connecting to a new external API used to mean a developer writing a new connector, which could take months. Now it's a new entry with the right parameters.
-  - metric: "5 min → ms"
-    label: Slow queries found while fixing tickets. Mostly N+1 problems, solved with temp tables, CTEs or better EF queries.
 stack: [.NET, SQL, Entity Framework, Docker, SAP, Azure DevOps, Next.js]
 ---
 
-I joined in August 2023 as a junior developer and was made senior soon after,
-once the company saw it had misjudged my level. Logiztik handles imports and
-exports to and from Ecuador. A client wants a lot of a product, a producer wants
-to export it, and neither knows how to move it. Logiztik does all of that for
-hundreds of exporters and clients, with millions of dollars of goods moving
-daily. The systems behind it were messy.
+Logiztik handles imports and exports to and from Ecuador. A client wants a lot
+of a product, a producer wants to export it, and neither knows how to move it.
+Logiztik does all of that for hundreds of exporters and clients. You can imagine
+how much work that is.
 
-Over time the work moved from fixing the system to shaping it. Everything ran
-on premises, and I made architecture decisions there. I helped add observability
-across several services, started an application gateway, split monoliths into
-microservices, and brought in Docker, which the infra team and I then used for
-new services. Azure Kubernetes was being discussed when I left.
+I joined as a junior developer and they made me senior soon after.
 
-My first big project was the backend of an old mobile app for clients. It was a
-.NET Framework API with no architecture, hard to maintain and hard to untangle.
-I moved all of it to .NET 8 with Clean Architecture, on my own with a lead
-looking over the work.
+### The SAP service that kept freezing
 
-Accounting used an old service that turned our financial data into something SAP
-understood. It kept freezing, and IT had to reset it by hand several times a
-week, sometimes several times a day, or accounting couldn't work. Our licence only
-allowed one session in the database at a time, and HANA didn't release it right
-away when a session logged out. So when two
-operations overlapped, the second one waited for a login that never came. While
-moving the service to current .NET I added a semaphore around the SAP SDK, so
-only one operation is logged in at a time and the rest wait their turn. The
-freezes stopped completely.
+Accounting used an old service to send our financial data to SAP. It kept
+freezing, and IT had to reset it by hand several times a week, sometimes several
+times a day. If they did not, accounting could not work.
 
-Sending invoices was a blocking operation. One click sent hundreds of invoices
-and other documents and tied the user up for hours, and if one failed the whole
-thing returned an error with no way to know what had gone out. I had already
-written a small service that sends emails in the background with Hangfire and
-reports each result through RabbitMQ. A second small service now takes the
-invoices from the send button, hands them to it and updates each status from
-the result. People click send and go do something else, and retry the ones that
-failed. It was a small project, but part of the company's first async work.
+What was happening is that our licence only allowed one session in the database
+at a time, and HANA did not release it right away after a logout. So when two
+operations overlapped, the second one waited for a login that never came. I
+added a semaphore so only one operation is logged in at a time and the rest wait
+their turn. After that it ran for at least a year with no resets.
 
-Connecting to external APIs meant a developer writing a whole new connector each
-time, and the APIs kept changing or new ones kept arriving. Most of them follow
-the same standards, so I rebuilt it as parameters: URLs, auth codes and so on.
-When an API arrives with a new standard, supporting it is one more implementation
-of an interface (the Strategy pattern) instead of more `if`s.
+### Sending invoices took hours
 
-Alongside all that I fixed hundreds of bugs. In my second year I was put in
-charge of the ticket team, up to three people fixing bugs full time while other
-teams built features. That wasn't the work I wanted to do, so I left.
+The user clicked send and was blocked for hours until everything went out. That
+was hundreds of invoices and other documents. If one failed, there was no way to
+know which ones had been sent.
+
+I moved the sending to the background with two small services, using Hangfire
+and RabbitMQ. After that, people could click send, go do something else and
+retry only the ones that failed. It was a small project, but the company was
+just starting with async work.
+
+### Connecting to external APIs
+
+Every new API meant a developer writing a whole new connector, and that could
+take months. Most of those APIs follow the same standards, so I rebuilt it with
+parameters: URLs, auth codes and so on. If we already supported the standard, a
+new API was just a new entry.
+
+### Other things
+
+I moved the backend of an old mobile app from .NET Framework to .NET 8. I also
+split monoliths into microservices and brought in Docker.
+
+And I fixed hundreds of bugs. Some were queries that took 5 minutes and went
+down to milliseconds. Most of the time it was just an N+1.
+
+In my second year they put me in charge of the ticket team, up to three people
+fixing bugs full time. That was not the work I wanted to do, so I left.

@@ -1,24 +1,31 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import Problems from '../components/Problems.astro';
 import Services from '../components/Services.astro';
-import Skills from '../components/Skills.astro';
-import Experience from '../components/Experience.astro';
-import BlogTeaser from '../components/BlogTeaser.astro';
+import Process from '../components/Process.astro';
+import Cases from '../components/Cases.astro';
+import About from '../components/About.astro';
 import Cta from '../components/Cta.astro';
 import { useCurrentLanguage } from '../i18n/utils';
-import { personSchema, websiteSchema } from '../lib/seo';
+import { personSchema, servicesSchema, websiteSchema } from '../lib/seo';
 
 const lang = useCurrentLanguage(Astro.currentLocale);
+const site = Astro.site!;
 ---
 
 <Layout
-	schema={[personSchema(lang, Astro.site!), websiteSchema(lang, Astro.site!)]}
+	schema={[
+		personSchema(lang, site),
+		websiteSchema(lang, site),
+		...servicesSchema(lang, site),
+	]}
 >
 	<Hero />
+	<Problems />
 	<Services />
-	<Skills />
-	<Experience />
-	<BlogTeaser />
+	<Process />
+	<Cases />
+	<About />
 	<Cta />
 </Layout>

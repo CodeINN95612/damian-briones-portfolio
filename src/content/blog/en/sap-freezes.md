@@ -3,12 +3,16 @@ title: "The SAP service that kept freezing accounting"
 description: "An old service between accounting and SAP froze several times a day. How I found the cause with no vendor support, and what fixed it."
 pubDate: 2026-11-26
 category: case-study
-experience: logiztik
+company: "Logistics company"
+card:
+  problem: "The service that sent financial data to SAP kept freezing, and the IT team had to reset it by hand, sometimes several times a day."
+  action: "I rebuilt it so it could be debugged and found the cause: the licence only allowed one session at a time. I made each operation wait its turn."
+  result: "It never froze again. It ran for at least a year with no resets."
 ---
 
 ## Context
 
-Logiztik is a logistics company in Ecuador, handling imports and exports for
+This was a logistics company in Ecuador, handling imports and exports for
 hundreds of clients. Accounting depended on a small service that took our financial data and
 sent it to SAP, into a HANA database. It was written in .NET Framework 4.6 and
 had been running for years.

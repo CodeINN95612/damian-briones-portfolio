@@ -2,15 +2,12 @@
 import { getCollection, render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Link from "../components/Link.astro";
+import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
+import PageHeader from "../components/PageHeader.astro";
 import ExperienceTimeline from "../components/ExperienceTimeline.astro";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
-import {
-  getJobs,
-  totalYears,
-  formatMonth,
-  formatDuration,
-} from "../lib/experience";
+import { getJobs, formatMonth, formatDuration } from "../lib/experience";
 import { breadcrumbSchema, pageUrl } from "../lib/seo";
 
 const lang = useCurrentLanguage(Astro.currentLocale);
@@ -27,15 +24,6 @@ const jobs = await Promise.all(
     posts: posts.filter((post) => post.data.experience === job.slug),
   })),
 );
-
-const stats = [
-  { value: totalYears(jobs), label: t("experience.years") },
-  { value: jobs.length, label: t("experience.companies") },
-  {
-    value: jobs.reduce((sum, job) => sum + job.posts.length, 0),
-    label: t("experience.caseStudies").toLowerCase(),
-  },
-].filter(({ value }) => value > 0);
 ---
 
 <Layout
@@ -48,26 +36,13 @@ const stats = [
     ]),
   ]}
 >
-  <div class="mx-auto w-full max-w-4xl px-6 py-16">
-    <h1 class="text-3xl font-bold text-primary">{t("experience.title")}</h1>
-    <p class="mt-2 max-w-xl text-pretty text-foreground/60">
-      {t("experience.description")}
-    </p>
+  <div class="mx-auto w-full max-w-[59rem] px-6 pt-16 pb-20 md:pb-24">
+    <PageHeader
+      title={t("experience.title")}
+      text={t("experience.description")}
+    />
 
-    <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-      {
-        stats.map(({ value, label }) => (
-          <div class="flex flex-col-reverse">
-            <dt class="text-xs text-foreground/60">{label}</dt>
-            <dd class="text-3xl font-semibold tracking-tight text-primary tabular-nums">
-              {value}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
-
-    <ExperienceTimeline jobs={jobs} class="mt-10" />
+    <ExperienceTimeline jobs={jobs} class="mt-12" />
 
     <ol class="mt-16 flex flex-col gap-20">
       {
@@ -78,20 +53,11 @@ const stats = [
           >
             {/* Dates stay in view while you read the job next to them. */}
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:sticky lg:top-24 lg:flex-col lg:self-start">
-              {job.current && (
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/60 px-2.5 py-0.5 text-xs font-medium lg:mb-2">
-                  <span class="relative flex size-1.5" aria-hidden="true">
-                    <span class="absolute inset-0 rounded-full bg-accent/60 motion-safe:animate-ping" />
-                    <span class="relative size-1.5 rounded-full bg-accent" />
-                  </span>
-                  {t("experience.current")}
-                </span>
-              )}
               {/* Each date stays on one line; if it ever has to wrap, it
                   breaks between the two dates, not inside one. */}
               <p class="font-mono text-sm tabular-nums">
                 <span class="whitespace-nowrap">
-                  {formatMonth(job.data.start, lang)} —
+                  {formatMonth(job.data.start, lang)} –
                 </span>{" "}
                 <span class="whitespace-nowrap">
                   {job.data.end
@@ -113,72 +79,14 @@ const stats = [
               <p class="mt-1 font-medium text-primary-ink">{job.data.role}</p>
               <p class="mt-1 text-sm text-foreground/60">{job.data.summary}</p>
 
-              {/* Only the first two paragraphs show once JS has marked the
-                  block collapsed; without JS everything stays visible. */}
-              <div data-job-body class="mt-5 max-w-[68ch]">
-                <div
-                  id={`${job.slug}-body`}
-                  class="flex flex-col gap-4 leading-relaxed text-foreground/80 lg:text-justify lg:hyphens-auto data-[collapsed=true]:[&>p:nth-child(n+3)]:hidden"
-                >
-                  <job.Content />
-                </div>
-                <button
-                  type="button"
-                  hidden
-                  aria-expanded="false"
-                  aria-controls={`${job.slug}-body`}
-                  data-more={t("experience.readMore")}
-                  data-less={t("experience.readLess")}
-                  class="mt-4 text-sm font-medium text-primary-ink underline underline-offset-4 hover:text-foreground focus-visible:text-foreground"
-                >
-                  {t("experience.readMore")}
-                </button>
+              <div class="prose mt-6">
+                <job.Content />
               </div>
 
-              {/* Bento: with three highlights the first one gets a full row. */}
-              <h3 class="sr-only">{t("experience.highlights")}</h3>
-              <ul class="mt-8 grid gap-3 sm:grid-cols-2">
-                {job.data.highlights.map(({ metric, label }, i) => {
-                  const wide = i === 0 && job.data.highlights.length !== 2;
-                  return (
-                    <li
-                      class:list={[
-                        "rounded-2xl border border-foreground/10 p-5",
-                        wide &&
-                          "sm:col-span-2 sm:flex sm:items-center sm:gap-6 sm:bg-primary/5",
-                      ]}
-                    >
-                      <p
-                        class:list={[
-                          "shrink-0 font-semibold tracking-tight text-primary tabular-nums",
-                          wide ? "text-4xl" : "text-3xl",
-                        ]}
-                      >
-                        {metric}
-                      </p>
-                      <p
-                        class:list={[
-                          "text-pretty text-sm text-foreground/70",
-                          wide ? "mt-2 sm:mt-0" : "mt-2",
-                        ]}
-                      >
-                        {label}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <ul
-                class="mt-6 flex flex-wrap gap-2"
-                aria-label={t("experience.stack")}
-              >
-                {job.data.stack.map((tech) => (
-                  <li class="rounded-md border border-foreground/10 px-2 py-0.5 font-mono text-xs text-foreground/70">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <p class="mt-8 max-w-[38rem] font-mono text-xs/relaxed text-foreground/60">
+                <span class="sr-only">{t("experience.stack")}:</span>
+                {job.data.stack.join("\u00a0· ")}
+              </p>
 
               {job.posts.length > 0 && (
                 <>
@@ -223,36 +131,5 @@ const stats = [
       }
     </ol>
   </div>
+  <Cta />
 </Layout>
-
-<script>
-  // Long jobs start collapsed to their first two paragraphs. This runs on
-  // every page-load because the ClientRouter swaps the DOM.
-  document.addEventListener("astro:page-load", () => {
-    for (const block of document.querySelectorAll<HTMLElement>(
-      "[data-job-body]",
-    )) {
-      const body = block.firstElementChild as HTMLElement;
-      const button = block.querySelector<HTMLButtonElement>("button");
-      if (!body || !button || body.querySelectorAll(":scope > p").length <= 2)
-        continue;
-
-      const set = (collapsed: boolean) => {
-        body.dataset.collapsed = String(collapsed);
-        button.setAttribute("aria-expanded", String(!collapsed));
-        button.textContent = collapsed ? button.dataset.more! : button.dataset.less!;
-      };
-
-      set(true);
-      button.hidden = false;
-      button.addEventListener("click", () => {
-        const collapsing = body.dataset.collapsed !== "true";
-        set(collapsing);
-        // Collapsing a long text can leave the reader far below the job.
-        if (collapsing && block.getBoundingClientRect().top < 0) {
-          block.closest("li")?.scrollIntoView({ block: "start" });
-        }
-      });
-    }
-  });
-</script>

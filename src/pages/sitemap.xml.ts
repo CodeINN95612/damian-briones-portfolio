@@ -6,8 +6,10 @@ import { pageUrl } from "../lib/seo";
 // Written by hand because @astrojs/sitemap skips the /en/ copies of the blog
 // posts: those only exist through the i18n fallback.
 export const GET: APIRoute = async () => {
-  const posts = await getCollection("blog", ({ id }) =>
-    id.startsWith(`${defaultLanguage}/`),
+  // Example scenarios are noindex, so they stay out.
+  const posts = await getCollection(
+    "blog",
+    ({ id, data }) => id.startsWith(`${defaultLanguage}/`) && !data.example,
   );
 
   // Paths have no locale prefix; every page exists in both languages.

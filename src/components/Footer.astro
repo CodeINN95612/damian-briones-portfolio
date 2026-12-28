@@ -2,13 +2,16 @@
 import Icon from "./Icon.astro";
 import Link from "./Link.astro";
 import { profile } from "../data/profile";
+import { whatsappUrl } from "../lib/whatsapp";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
 const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const pages = [
-  { to: "", label: t("nav.home") },
+  { to: "#services", label: t("nav.services") },
+  { to: "#cases", label: t("nav.cases") },
+  { to: "#about", label: t("nav.about") },
   { to: "experience", label: t("nav.experience") },
   { to: "blog", label: t("nav.blog") },
 ];
@@ -19,21 +22,21 @@ const contacts = [
   { icon: "github", href: profile.github, value: profile.githubHandle },
   {
     icon: "whatsapp",
-    href: `https://wa.me/${profile.phone}`,
+    href: whatsappUrl(lang),
     value: profile.phoneDisplay,
   },
 ] as const;
 
 // Hover and focus share the same cue.
 const linkClass =
-  "text-foreground/60 transition hover:text-foreground focus-visible:text-foreground";
+  "inline-flex items-center gap-2 py-1.5 text-foreground/60 transition hover:text-foreground focus-visible:text-foreground";
 ---
 
-<footer class="mt-auto w-full border-t border-foreground/10">
-  <div class="mx-auto max-w-4xl px-6 pt-12 pb-8">
+<footer class="mt-auto w-full border-t border-foreground/10 px-6">
+  <div class="mx-auto max-w-4xl pt-12 pb-8">
     <div class="grid gap-10 sm:grid-cols-[1.6fr_1fr_1.2fr]">
       <div>
-        <p class="flex items-center gap-2 text-lg font-bold">
+        <p class="flex items-center gap-1.5 text-lg font-bold">
           <img src="/damian-lightbg.svg" alt="" class="w-6" />
           {t("meta.title")}
         </p>
@@ -55,7 +58,7 @@ const linkClass =
 
       <nav aria-label={t("nav.footer")}>
         <h2 class="text-sm font-medium">{t("footer.explore")}</h2>
-        <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+        <ul class="mt-2.5 flex flex-col text-sm">
           {
             pages.map(({ to, label }) => (
               <li>
@@ -77,7 +80,7 @@ const linkClass =
 
       <div>
         <h2 class="text-sm font-medium">{t("footer.contact")}</h2>
-        <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+        <ul class="mt-2.5 flex flex-col text-sm">
           {
             contacts.map(({ icon, href, value }) => {
               const external = href.startsWith("http");
@@ -87,7 +90,7 @@ const linkClass =
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    class={`inline-flex items-center gap-2 ${linkClass}`}
+                    class={linkClass}
                   >
                     <Icon name={icon} class="size-4" />
                     {value}

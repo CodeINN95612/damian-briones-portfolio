@@ -28,6 +28,113 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 4px;
   }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
+  }
+
+  html {
+    scrollbar-color: color-mix(in oklab, var(--color-foreground) 30%, transparent)
+      transparent;
+  }
+}
+
+/* Long text that comes from Markdown: blog posts and the job descriptions.
+   About 75 characters per line, with more space above a heading than below. */
+@layer components {
+  .prose {
+    max-width: 38rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: color-mix(in oklab, var(--color-foreground) 80%, transparent);
+    text-wrap: pretty;
+
+    > * + * {
+      margin-top: 1.15em;
+    }
+
+    h2,
+    h3 {
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--color-foreground);
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.1875rem;
+    }
+
+    > * + h2 {
+      margin-top: 2.75rem;
+    }
+
+    > * + h3 {
+      margin-top: 2rem;
+    }
+
+    > h2 + *,
+    > h3 + * {
+      margin-top: 0.75rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.25rem;
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li + li {
+      margin-top: 0.5em;
+    }
+
+    li::marker {
+      color: var(--color-primary);
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--color-foreground);
+    }
+
+    a {
+      font-weight: 500;
+      color: var(--color-primary-ink);
+      text-decoration: underline;
+      text-decoration-color: color-mix(
+        in oklab,
+        var(--color-primary) 40%,
+        transparent
+      );
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.15s;
+    }
+
+    a:is(:hover, :focus-visible) {
+      text-decoration-color: var(--color-primary-ink);
+    }
+
+    /* JetBrains Mono runs larger than Outfit at the same size. */
+    :not(pre) > code {
+      border-radius: 0.25rem;
+      background-color: color-mix(
+        in oklab,
+        var(--color-foreground) 6%,
+        transparent
+      );
+      padding: 0.1em 0.35em;
+      font-size: 0.875em;
+    }
+  }
 }
 
 /* Scroll reveal: add .reveal to fade + lift an element in when it enters the

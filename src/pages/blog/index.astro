@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Link from "../../components/Link.astro";
 import Icon from "../../components/Icon.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import { useTranslations, useCurrentLanguage } from "../../i18n/utils";
 import { getJobs } from "../../lib/experience";
 import { breadcrumbSchema, pageUrl } from "../../lib/seo";
@@ -19,7 +20,7 @@ const companies = new Map(
 );
 
 // Only offer categories that have posts, in the schema's order.
-const order = ["case-study", "project", "research", "personal"] as const;
+const order = ["case-study", "cloud", "project", "research", "personal"] as const;
 const filters = order
   .map((category) => ({
     category,
@@ -38,61 +39,65 @@ const filters = order
     ]),
   ]}
 >
-  <div class="mx-auto w-full max-w-3xl px-6 py-16">
-    <h1 class="text-3xl font-bold text-primary">{t("blog.title")}</h1>
-    <p class="mt-2 text-foreground/60">{t("blog.description")}</p>
+  <div class="w-full px-6 py-16 md:pb-24">
+    <div class="mx-auto max-w-4xl">
+      <PageHeader title={t("blog.title")} text={t("blog.description")} />
 
-    {
-      filters.length > 1 && (
-        <div
-          class="mt-10 flex flex-wrap gap-x-6 gap-y-2"
-          role="group"
-          aria-label={t("blog.filter")}
-          data-blog-filter
-        >
-          {[
-            { category: "all", label: t("blog.filterAll"), count: posts.length },
-            ...filters.map(({ category, count }) => ({
-              category,
-              label: t(`blog.categories.${category}`),
-              count,
-            })),
-          ].map(({ category, label, count }) => (
-            <button
-              type="button"
-              data-category={category}
-              aria-pressed={category === "all" ? "true" : "false"}
-              class="group relative py-1 text-sm text-foreground/60 transition-colors duration-300 hover:text-foreground focus-visible:text-foreground aria-pressed:font-medium aria-pressed:text-foreground"
-            >
-              {label}
-              <sup class="ml-0.5 font-mono text-[0.65rem] text-foreground/60 tabular-nums">
-                {count}
-              </sup>
-              {/* Same accent sweep as the list rows; stays drawn while active. */}
-              <span
-                class="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-pressed:scale-x-100"
-                aria-hidden="true"
-              />
-            </button>
-          ))}
-        </div>
-      )
-    }
-
-    <ul class="mt-10 border-t border-foreground/10">
       {
-        posts.map((post) => (
-          <li data-category={post.data.category}>
-            {/* Hover and keyboard focus share every cue: title colour, arrow
-                nudge and the accent sweep. Focus also gets a primary ring. */}
-            <Link
-              to={`blog/${post.id.slice(lang.length + 1)}`}
-              data-astro-prefetch
-              class="group relative flex items-center gap-6 border-b border-foreground/10 py-6"
-            >
-              <div class="min-w-0 flex-1">
-                <p class="font-mono text-xs text-foreground/60">
-                  <time datetime={post.data.pubDate.toISOString()}>
+        filters.length > 1 && (
+          <div
+            class="mt-10 flex flex-wrap gap-x-6 gap-y-2"
+            role="group"
+            aria-label={t("blog.filter")}
+            data-blog-filter
+          >
+            {[
+              { category: "all", label: t("blog.filterAll"), count: posts.length },
+              ...filters.map(({ category, count }) => ({
+                category,
+                label: t(`blog.categories.${category}`),
+                count,
+              })),
+            ].map(({ category, label, count }) => (
+              <button
+                type="button"
+                data-category={category}
+                aria-pressed={category === "all" ? "true" : "false"}
+                class="group relative py-2 text-sm text-foreground/60 transition-colors duration-300 hover:text-foreground focus-visible:text-foreground aria-pressed:font-medium aria-pressed:text-foreground"
+              >
+                {label}
+                <sup class="ml-0.5 font-mono text-[0.65rem] text-foreground/60 tabular-nums">
+                  {count}
+                </sup>
+                {/* Same accent sweep as the list rows; stays drawn while active. */}
+                <span
+                  class="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-pressed:scale-x-100"
+                  aria-hidden="true"
+                />
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      <ul class="mt-10 border-t border-foreground/10">
+        {
+          posts.map((post) => (
+            <li data-category={post.data.category}>
+              {/* Hover and keyboard focus share every cue: title colour, arrow
+                  nudge and the accent sweep. Focus also gets a primary ring. */}
+              <Link
+                to={`blog/${post.id.slice(lang.length + 1)}`}
+                data-astro-prefetch
+                class="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 border-b border-foreground/10 py-7 lg:grid-cols-[11rem_minmax(0,1fr)_auto] lg:gap-x-10"
+              >
+                {/* Beside the title from `lg` up, one fact per line; above it on
+                    smaller screens, where each fact wraps as a whole. */}
+                <div class="col-span-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-foreground/60 lg:col-span-1 lg:flex-col lg:self-start lg:pt-1.5">
+                  <time
+                    datetime={post.data.pubDate.toISOString()}
+                    class="w-full font-mono lg:w-auto"
+                  >
                     {post.data.pubDate.toLocaleDateString(lang, {
                       year: "numeric",
                       month: "long",
@@ -100,35 +105,40 @@ const filters = order
                       timeZone: "UTC",
                     })}
                   </time>
-                  <span aria-hidden="true" class="mx-1.5">·</span>
-                  {t(`blog.categories.${post.data.category}`)}
-                  {post.data.experience && (
-                    <>
-                      <span aria-hidden="true" class="mx-1.5">·</span>
-                      {companies.get(post.data.experience)}
-                    </>
-                  )}
-                </p>
-                <h2 class="mt-1.5 text-lg font-semibold transition-colors duration-300 group-hover:text-primary-ink group-focus-visible:text-primary-ink">
-                  {post.data.title}
-                </h2>
-                <p class="mt-1 text-sm text-foreground/60 transition-colors duration-300 group-hover:text-foreground/80 group-focus-visible:text-foreground/80">
-                  {post.data.description}
-                </p>
-              </div>
-              <Icon
-                name="arrowRight"
-                class="size-5 shrink-0 text-foreground/30 transition duration-300 group-hover:translate-x-1 group-hover:text-primary group-focus-visible:translate-x-1 group-focus-visible:text-primary"
-              />
-              <span
-                class="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                aria-hidden="true"
-              />
-            </Link>
-          </li>
-        ))
-      }
-    </ul>
+                  {[
+                    [
+                      t(`blog.categories.${post.data.category}`),
+                      post.data.example && t("cases.example"),
+                    ]
+                      .filter(Boolean)
+                      .join(" · "),
+                    post.data.company ??
+                      (post.data.experience &&
+                        companies.get(post.data.experience)),
+                  ].map((fact) => fact && <span>{fact}</span>)}
+                </div>
+                <div class="max-w-xl">
+                  <h2 class="text-balance text-xl font-semibold tracking-tight transition-colors duration-300 group-hover:text-primary-ink group-focus-visible:text-primary-ink">
+                    {post.data.title}
+                  </h2>
+                  <p class="mt-1.5 text-pretty text-sm/relaxed text-foreground/70 transition-colors duration-300 group-hover:text-foreground/80 group-focus-visible:text-foreground/80">
+                    {post.data.description}
+                  </p>
+                </div>
+                <Icon
+                  name="arrowRight"
+                  class="size-5 shrink-0 text-foreground/30 transition duration-300 group-hover:translate-x-1 group-hover:text-primary group-focus-visible:translate-x-1 group-focus-visible:text-primary"
+                />
+                <span
+                  class="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </Layout>
 

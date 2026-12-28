@@ -3,12 +3,16 @@ title: "El servicio de SAP que congelaba a contabilidad"
 description: "Un servicio viejo entre contabilidad y SAP se congelaba varias veces al día. Cómo encontré la causa sin soporte del proveedor y qué lo arregló."
 pubDate: 2026-11-26
 category: case-study
-experience: logiztik
+company: "Empresa de logística"
+card:
+  problem: "El servicio que enviaba los datos financieros a SAP se congelaba, y el equipo de IT tenía que reiniciarlo a mano, a veces varias veces al día."
+  action: "Lo rehíce para poder depurarlo y encontré la causa: la licencia solo permitía una sesión a la vez. Hice que cada operación espere su turno."
+  result: "No se volvió a congelar. Funcionó por lo menos un año sin reinicios."
 ---
 
 ## Contexto
 
-Logiztik es una empresa de logística en Ecuador, que maneja importaciones y
+Era una empresa de logística en Ecuador que manejaba importaciones y
 exportaciones para cientos de clientes. Contabilidad dependía de un servicio pequeño que tomaba
 nuestros datos financieros y los enviaba a SAP, a una base de datos HANA. Estaba
 hecho en .NET Framework 4.6 y llevaba años funcionando.

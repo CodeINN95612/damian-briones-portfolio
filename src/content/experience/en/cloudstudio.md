@@ -5,34 +5,25 @@ summary: Banking software for credit unions in Ecuador.
 location: Remote · Ecuador
 start: "2019-08"
 end: "2023-07"
-highlights:
-  - metric: "min → s"
-    label: Heavy accounting and financial reports, from 5–10 minutes to as little as 30 seconds. Tuned stored procedures, queries and EF, with no data warehouse to lean on.
-  - metric: "30 → 2 min"
-    label: Bulk loads of files with millions of records. Replaced a paid EF extension with my own batched writer, and added a background job for users far from the server.
-  - metric: "6×"
-    label: Trained the teams of credit unions that bought the code, so they could run the system themselves.
 stack: [.NET, SQL, Entity Framework, DevExpress, Silverlight]
 ---
 
-I started as an intern in August 2019 and was hired about two months later. The
-product was a banking system used by around 30 savings and credit cooperatives in
-Ecuador. It covered savings, loans, investments and more, with a large
-parameter engine that let administrators configure products and workflows. It was
-a .NET Framework application with a Silverlight front end.
+I started as an intern in August 2019 and they hired me about two months later.
+The product was a banking system for around 30 savings and credit cooperatives
+in Ecuador. It was an old .NET Framework app, it even used Silverlight.
 
-Almost all of my work there was inside design decisions other people had made.
-The first ones that were mine were small: a batch writer for the imports and a
-background job for users far from the server.
+For the first three years I was basically solving tickets: reports with
+DevExpress, database maintenance and code in .NET and EF. I also gave direct
+support to about ten of the cooperatives.
 
-For the first three years I worked tickets: reports with DevExpress, database
-maintenance and code in .NET, EF and Silverlight. I gave direct support to about
-ten of the cooperatives.
+Some users uploaded files with millions of records, and saving them could take
+30 minutes. There was an extension for EF that fixed that, but it was paid, so I
+wrote my own version that saved the records in batches. It went down to about 2
+minutes. For users far from the server I also added a background job.
 
-The reports ran straight off the production database, so making them faster meant
-tuning stored procedures, queries and EF. The hardest ones rebuilt a savings
-account's balance from its very first transaction, to check that accounting and
-finance still added up.
+The accounting and financial reports ran directly on the production database and
+took between 5 and 10 minutes. I tuned the stored procedures and the queries,
+and some went down to 30 seconds.
 
-When another team moved the application to newer .NET and WPF, I spent about a
-month fixing the bugs the migration left, until it became the standard version.
+Some cooperatives bought the code to run the system themselves, so I trained
+their teams. I did that six times.

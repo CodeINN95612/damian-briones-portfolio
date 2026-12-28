@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# impeccable, local only
+.impeccable/config.local.json
+.impeccable/hook.cache.json

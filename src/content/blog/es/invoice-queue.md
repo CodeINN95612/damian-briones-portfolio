@@ -3,12 +3,16 @@ title: "El botón de enviar que hacía esperar horas a contabilidad"
 description: "Contabilidad enviaba cientos de facturas al día con un botón y esperaba horas a que terminara. Cómo lo resolvieron trabajos en segundo plano y colas."
 pubDate: 2026-11-30
 category: case-study
-experience: logiztik
+company: "Empresa de logística"
+card:
+  problem: "Contabilidad enviaba por lo menos 800 documentos al día con un botón y esperaba horas a que terminara. Si uno fallaba, no había cómo saber cuáles ya habían salido."
+  action: "Escribí un servicio que envía los correos en segundo plano. Otro servicio pequeño actualiza el estado de cada factura según su propio resultado."
+  result: "El usuario le da a enviar y sigue con lo suyo. Después reintenta solo lo que falló. Ya no hay duplicados."
 ---
 
 ## Contexto
 
-Logiztik es una empresa de logística en Ecuador, que maneja importaciones y
+Era una empresa de logística en Ecuador que manejaba importaciones y
 exportaciones para cientos de clientes. Contabilidad usaba un módulo para
 enviarles las facturas a esos clientes. Cargaba lo que cada cliente estaba
 pagando, generaba los documentos y se los mandaba por correo como adjuntos. No

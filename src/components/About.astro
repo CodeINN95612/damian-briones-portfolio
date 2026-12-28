@@ -1,0 +1,80 @@
+---
+import Icon from "./Icon.astro";
+import Link from "./Link.astro";
+import { profile, technologies } from "../data/profile";
+import { getJobs, totalYears } from "../lib/experience";
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const years = String(totalYears(await getJobs(lang)));
+
+const profiles = [
+  { icon: "linkedin", href: profile.linkedin, label: "LinkedIn" },
+  { icon: "github", href: profile.github, label: "GitHub" },
+] as const;
+
+// Hover and focus share the same cue.
+const linkClass =
+  "inline-flex items-center gap-2 py-1 font-medium text-foreground/70 transition hover:text-foreground focus-visible:text-foreground";
+---
+
+<section id="about" class="w-full scroll-mt-24 px-6 pb-24">
+  <div
+    class="mx-auto grid max-w-4xl gap-8 md:grid-cols-[1fr_1.5fr] md:gap-16"
+  >
+    <div class="reveal">
+      <h2 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+        {t("about.title")}
+      </h2>
+    </div>
+
+    <div class="reveal" style="--i: 1">
+      <p class="text-pretty text-foreground/80 sm:text-lg">
+        {t("about.text").replace("{years}", years)}
+      </p>
+
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <li>
+          <Link to="experience" data-astro-prefetch class={`group ${linkClass}`}>
+            {t("about.experience")}
+            <Icon
+              name="arrowRight"
+              class="size-4 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+            />
+          </Link>
+        </li>
+        <li>
+          <a href={profile.cv} download class={linkClass}>
+            <Icon name="download" class="size-4" />
+            {t("about.cv")}
+          </a>
+        </li>
+        {
+          profiles.map(({ icon, href, label }) => (
+            <li>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={linkClass}
+              >
+                <Icon name={icon} class="size-4" />
+                {label}
+                <span class="sr-only">{t("a11y.newTab")}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p
+        class="mt-6 border-t border-foreground/10 pt-5 font-mono text-xs/relaxed text-foreground/60"
+      >
+        <span class="sr-only">{t("experience.stack")}:</span>
+        {technologies.join("\u00a0· ")}
+      </p>
+    </div>
+  </div>
+</section>

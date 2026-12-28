@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  text?: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+{/* The title of every page except the home page. Same size and accent line as
+    the home sections, with the title in the primary colour. */}
+<header>
+  <h1
+    class="max-w-3xl text-balance text-3xl font-semibold tracking-tight text-primary sm:text-4xl"
+  >
+    {title}
+  </h1>
+  <span
+    class="mt-4 block h-0.5 w-10 rounded-full bg-accent"
+    aria-hidden="true"></span>
+  {text && <p class="mt-5 max-w-lg text-pretty text-foreground/70">{text}</p>}
+</header>

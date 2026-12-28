@@ -3,12 +3,16 @@ title: "The send button that kept accounting waiting for hours"
 description: "Accounting sent hundreds of invoices a day with one button and waited hours for it to finish. How background jobs and queues fixed it."
 pubDate: 2026-11-30
 category: case-study
-experience: logiztik
+company: "Logistics company"
+card:
+  problem: "Accounting sent at least 800 documents a day with one button and waited hours for it to finish. If one failed, there was no way to know which ones had already gone out."
+  action: "I wrote a service that sends the emails in the background. A second small service updates the status of each invoice from its own result."
+  result: "The user clicks send and gets on with their day. Later they retry only what failed. No more duplicates."
 ---
 
 ## Context
 
-Logiztik is a logistics company in Ecuador, handling imports and exports for
+This was a logistics company in Ecuador, handling imports and exports for
 hundreds of clients. Accounting used a module to send invoices to those
 clients. It loaded what each client was paying for, generated the documents and
 emailed them to the client as attachments. It was not only invoices. Depending

@@ -30,6 +30,18 @@ export const profile = {
   image: portrait,
 } as const;
 
+/** The one-line list under "About me" on the home page, also `knowsAbout` in
+    the schema.org data. */
+export const technologies = [
+  "AWS",
+  "Docker",
+  "OpenTofu",
+  "Azure DevOps",
+  "PostgreSQL",
+  "Redis",
+  ".NET",
+] as const;
+
 /**
  * The skills list, in display order. `icon` is a key in Icon.astro and
  * `category` a key under skills.categories in src/i18n/ui.ts.

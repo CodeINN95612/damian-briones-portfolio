@@ -9,7 +9,7 @@ import "../styles/global.css";
 
 interface Props {
   /** Page name, shown before the site name in the tab title. The home page
-      leaves it out and gets the name and role instead. */
+      leaves it out and gets meta.homeTitle instead. */
   title?: string;
   /** Under ~160 characters; shown in search results. Defaults to the home
       page's description. */
@@ -27,7 +27,7 @@ const lang = useCurrentLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 const title = pageTitle
   ? `${pageTitle} · ${t("meta.title")}`
-  : `${t("meta.title")} · ${t("hero.role")}`;
+  : t("meta.homeTitle");
 ---
 
 
@@ -35,14 +35,15 @@ const title = pageTitle
 <html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f5f6f7" />
 		<link rel="icon" type="image/svg+xml" href="/damian-darkbg.svg" />
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<Font cssVariable="--font-outfit" preload />
 		<Font cssVariable="--font-jetbrains-mono" />
-		<Seo {title} description={description ?? t("hero.description")} {...seo} />
+		<Seo {title} description={description ?? t("meta.description")} {...seo} />
 		<ClientRouter />
 	</head>
 	<body transition:animate="fade" class="flex flex-col bg-background text-foreground">

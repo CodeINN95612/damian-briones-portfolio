@@ -1,5 +1,5 @@
 import { getAbsoluteLocaleUrl } from "astro:i18n";
-import { profile, skills } from "../data/profile";
+import { profile, technologies } from "../data/profile";
 import { ui } from "../i18n/ui";
 import type { ValidLanguage } from "../i18n/lang";
 
@@ -17,10 +17,11 @@ export function ogImage(lang: ValidLanguage, site: URL) {
 
 const personId = (site: URL) => `${site.origin}/#person`;
 
-/** schema.org Person. Names, role and description come from ui.ts so they match
-    the visible page; the rest from profile.ts. */
+/** schema.org Person. Names, job title and description come from ui.ts, the rest
+    from profile.ts. `jobTitle` is the real position; what I offer is in
+    servicesSchema. */
 export function personSchema(lang: ValidLanguage, site: URL) {
-  const { hero } = ui[lang];
+  const { hero, meta } = ui[lang];
   return {
     "@type": "Person",
     "@id": personId(site),
@@ -29,17 +30,38 @@ export function personSchema(lang: ValidLanguage, site: URL) {
     alternateName: [...new Set(Object.values(ui).map((s) => s.hero.name))],
     url: pageUrl(lang),
     image: new URL(profile.image.src, site).href,
-    jobTitle: hero.role,
-    description: hero.description,
+    jobTitle: meta.jobTitle,
+    description: meta.description,
     address: {
       "@type": "PostalAddress",
       addressLocality: profile.city,
       addressCountry: profile.countryCode,
     },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: `+${profile.phone}`,
+      email: profile.email,
+      availableLanguage: Object.keys(ui),
+    },
     sameAs: [profile.linkedin, profile.github],
-    knowsAbout: skills.map(({ name }) => name),
+    knowsAbout: technologies,
     knowsLanguage: Object.keys(ui),
   };
+}
+
+/** One schema.org Service per service on the home page, with the same text. */
+export function servicesSchema(lang: ValidLanguage, site: URL) {
+  const { review, migration, support } = ui[lang].services;
+  return [review, migration, support].map(({ title, text }) => ({
+    "@type": "Service",
+    name: title,
+    serviceType: title,
+    description: text,
+    url: `${pageUrl(lang)}#services`,
+    provider: { "@id": personId(site) },
+    areaServed: { "@type": "Country", name: "Ecuador" },
+  }));
 }
 
 export function websiteSchema(lang: ValidLanguage, site: URL) {
@@ -67,7 +89,12 @@ export function blogPostingSchema(
     url: post.url,
     mainEntityOfPage: post.url,
     image: ogImage(lang, site),
-    author: { "@id": personId(site), "@type": "Person", name: ui[lang].hero.name },
+    author: {
+      "@id": personId(site),
+      "@type": "Person",
+      name: ui[lang].hero.name,
+      url: pageUrl(lang),
+    },
     publisher: { "@id": personId(site) },
   };
 }

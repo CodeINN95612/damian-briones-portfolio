@@ -3,11 +3,22 @@ import { languages, type ValidLanguage } from "./lang";
 type i18nStrings = {
   meta: {
     title: string;
+    /** The home page's full <title>. */
+    homeTitle: string;
+    /** The home page's meta description, also the default for other pages. */
+    description: string;
+    /** My real job title, for the schema.org Person. "Cloud Architect" is the
+        service on offer, not a position I've held, so it doesn't go here. */
+    jobTitle: string;
   };
   nav: {
     home: string;
-    experience: string;
+    services: string;
+    cases: string;
+    about: string;
     blog: string;
+    contact: string;
+    experience: string;
     /** Accessible names for the two nav landmarks and the ES/EN links. */
     main: string;
     language: string;
@@ -29,26 +40,76 @@ type i18nStrings = {
     rights: string;
     built: string;
   };
+  /** The text WhatsApp opens with (see src/lib/whatsapp.ts). */
+  whatsapp: {
+    message: string;
+  };
   hero: {
     /** Translated because the accent drops in English. */
     name: string;
-    role: string;
-    description: string;
+    tag: string;
+    title: string;
+    subtitle: string;
     location: string;
-    cv: string;
     whatsapp: string;
+    services: string;
     portraitAlt: string;
+  };
+  problems: {
+    title: string;
+    cost: string;
+    backups: string;
+    server: string;
+    knowledge: string;
   };
   services: {
     title: string;
     intro: string;
-    modernization: { title: string; text: string };
-    cloud: { title: string; text: string };
-    architecture: { title: string; text: string };
+    /** The starting point, with what it takes and what you get. */
+    review: {
+      title: string;
+      text: string;
+      need: { label: string; text: string };
+      get: { label: string; text: string };
+      terms: { label: string; text: string };
+    };
+    migration: { title: string; text: string };
+    support: { title: string; text: string };
+  };
+  process: {
+    title: string;
+    talk: { title: string; text: string };
+    review: { title: string; text: string };
+    propose: { title: string; text: string };
+    implement: { title: string; text: string };
+  };
+  cases: {
+    title: string;
+    intro: string;
+    problem: string;
+    action: string;
+    result: string;
+    /** Marks a case that came out of a job, not an independent client. */
+    asEmployee: string;
+    /** Made-up scenarios (`example: true`): their own block, labels and notice. */
+    exampleTitle: string;
+    exampleIntro: string;
+    example: string;
+    exampleAction: string;
+    exampleResult: string;
+    exampleNotice: string;
+  };
+  about: {
+    title: string;
+    /** "{years}" is replaced with the years since the first job. */
+    text: string;
+    experience: string;
+    cv: string;
   };
   cta: {
     title: string;
     text: string;
+    whatsapp: string;
     email: string;
   };
   notFound: {
@@ -76,11 +137,8 @@ type i18nStrings = {
     current: string;
     present: string;
     all: string;
-    highlights: string;
     stack: string;
     caseStudies: string;
-    readMore: string;
-    readLess: string;
   };
   blog: {
     title: string;
@@ -98,6 +156,7 @@ type i18nStrings = {
     workedAt: string;
     categories: {
       "case-study": string;
+      cloud: string;
       project: string;
       research: string;
       personal: string;
@@ -109,11 +168,19 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
   es: {
     meta: {
       title: "Damián Briones",
+      homeTitle: "Damián Briones · Arquitecto Cloud AWS en Ecuador",
+      description:
+        "Revisión de costos y seguridad en AWS, migraciones a la nube y soporte mensual para empresas con sistemas propios.",
+      jobTitle: "Ingeniero de Software Senior",
     },
     nav: {
       home: "Inicio",
-      experience: "Experiencia",
+      services: "Servicios",
+      cases: "Casos",
+      about: "Sobre mí",
       blog: "Blog",
+      contact: "Contacto",
+      experience: "Experiencia",
       main: "Principal",
       language: "Idioma",
       languages: { es: "Español", en: "English" },
@@ -126,43 +193,109 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
     },
     footer: {
       tagline:
-        "Arquitectura de software, diseño y nube para equipos empresariales.",
-      available: "Abierto a nuevas oportunidades",
+        "Revisión, migración y soporte en AWS para empresas con sistemas propios.",
+      available: "Disponible para proyectos",
       explore: "Explorar",
       contact: "Contacto",
       rights: "Todos los derechos reservados.",
       built: "Hecho con Astro",
     },
+    whatsapp: {
+      message:
+        "Hola Damián, vi tu página y quiero conversar sobre la infraestructura de mi empresa.",
+    },
     hero: {
       name: "Damián Briones",
-      role: "Ingeniero de Software Senior",
-      description:
-        "Ayudo a equipos a modernizar sistemas empresariales y llevarlos a la nube. Trabajo de backend y arquitectura en banca, logística y comercio.",
+      tag: "Arquitecto Cloud · AWS",
+      title: "Tu sistema en AWS, seguro, estable y sin pagar de más",
+      subtitle:
+        "Soy Damián Briones. Ayudo a empresas con sistemas propios a ordenar su nube o a dar el paso a AWS sin detener su operación.",
       location: "Quito, Ecuador",
-      cv: "Descargar CV",
-      whatsapp: "WhatsApp",
+      whatsapp: "Cuéntame tu caso por WhatsApp",
+      services: "Ver servicios",
       portraitAlt: "Retrato de Damián Briones",
     },
+    problems: {
+      title: "¿Te suena familiar?",
+      cost: "La factura de AWS sube y nadie sabe explicar por qué.",
+      backups: "No tienes certeza de que los respaldos funcionen.",
+      server: "Tu sistema depende de un servidor en la oficina.",
+      knowledge: "Una sola persona sabe cómo está montado todo.",
+    },
     services: {
-      title: "Trabajemos juntos",
+      title: "Cómo puedo ayudarte",
       intro:
-        "Tres formas en que puedo ayudar a un equipo que mantiene software empresarial.",
-      modernization: {
-        title: "Modernización",
-        text: "Llevar un sistema heredado a una plataforma actual sin detener el negocio. He pasado servicios de .NET Framework a .NET moderno y empecé a dividir un monolito en microservicios.",
+        "Para empresas que dependen de un sistema propio y para casas de software que no tienen un especialista cloud.",
+      review: {
+        title: "Revisión de AWS",
+        text: "Empezamos por aquí. Reviso los costos, la seguridad y los respaldos de tu cuenta de AWS. Con eso ya sabes qué riesgos tienes, dónde podrías ahorrar y qué arreglar primero.",
+        need: {
+          label: "Qué necesito de ti",
+          text: "Acceso de solo lectura a tu cuenta de AWS.",
+        },
+        get: {
+          label: "Qué recibes",
+          text: "Un informe con los problemas en orden de prioridad.",
+        },
+        terms: {
+          label: "Alcance y precio",
+          text: "Fijos. Los acordamos antes de empezar.",
+        },
       },
-      cloud: {
-        title: "Nube e infraestructura",
-        text: "Poner los sistemas a correr en AWS con contenedores e infraestructura como código. Trabajo con Docker, OpenTofu y Azure DevOps.",
+      migration: {
+        title: "Migración a AWS",
+        text: "Si tu sistema está en un servidor de la oficina o en otro hosting, lo paso a AWS. Lo hago por etapas, para que haya menos riesgo y menos interrupciones.",
       },
-      architecture: {
-        title: "Arquitectura y rendimiento",
-        text: "Diseñar sistemas que se puedan mantener y encontrar por qué los lentos son lentos. He bajado consultas de minutos a milisegundos.",
+      support: {
+        title: "Soporte mensual",
+        text: "Cada mes reviso tus costos, respaldos y seguridad, y voy mejorando lo que haga falta.",
       },
     },
+    process: {
+      title: "Cómo trabajo",
+      talk: {
+        title: "Conversamos",
+        text: "Me cuentas qué tienes y qué te preocupa.",
+      },
+      review: {
+        title: "Reviso",
+        text: "Analizo tu situación y ordeno los problemas por prioridad.",
+      },
+      propose: {
+        title: "Propongo",
+        text: "Recibes un plan con alcance, plazo y precio.",
+      },
+      implement: {
+        title: "Implemento",
+        text: "Hago los cambios por etapas y dejo todo documentado.",
+      },
+    },
+    cases: {
+      title: "Problemas reales que he resuelto",
+      intro: "Muestran cómo busco la causa de un problema y la arreglo.",
+      problem: "Problema",
+      action: "Qué hice",
+      result: "Resultado",
+      asEmployee: "Trabajo como empleado",
+      exampleTitle: "Cómo abordaría un caso en la nube",
+      exampleIntro:
+        "Son escenarios de ejemplo con empresas ficticias. Muestran cómo trabajaría con un sistema como el tuyo.",
+      example: "Escenario de ejemplo",
+      exampleAction: "Qué haría",
+      exampleResult: "Qué debería quedar",
+      exampleNotice:
+        "Este es un escenario de ejemplo. La empresa es ficticia y no es un proyecto que haya hecho para un cliente. Muestra cómo lo abordaría.",
+    },
+    about: {
+      title: "Entiendo la infraestructura y también la aplicación",
+      text: "Llevo {years} años construyendo sistemas empresariales para banca, logística y comercio. Por eso no miro solo los servidores: también entiendo cómo se comporta el software que corre en ellos.",
+      experience: "Experiencia completa",
+      cv: "Descargar CV",
+    },
     cta: {
-      title: "¿Tienes un sistema que necesita modernizarse?",
-      text: "Cuéntame. Respondo por correo o WhatsApp, en español o en inglés.",
+      title: "¿Hablamos de tu infraestructura?",
+      text: "Cuéntame qué tienes hoy y qué te preocupa. Te respondo en español o inglés.",
+      whatsapp: "Escríbeme por WhatsApp",
       email: "Enviar un correo",
     },
     notFound: {
@@ -184,22 +317,19 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
     experience: {
       title: "Experiencia",
       description:
-        "Software empresarial desde 2019: banca, logística y comercio. Empecé arreglando sistemas y terminé diseñándolos.",
+        "Trabajo en software empresarial desde 2019: banca, logística y comercio. Esto es lo que hice en cada empresa y los problemas que me tocó resolver.",
       years: "años de experiencia",
       companies: "empresas",
       current: "Actual",
       present: "hoy",
       all: "Ver experiencia completa",
-      highlights: "Logros",
       stack: "Tecnologías",
       caseStudies: "Casos de estudio",
-      readMore: "Leer más",
-      readLess: "Leer menos",
     },
     blog: {
       title: "Blog",
       description: "Notas sobre lo que voy construyendo.",
-      seo: "Casos de estudio de proyectos empresariales reales, más notas sobre proyectos personales e investigación. Por Damián Briones.",
+      seo: "Casos de estudio de sistemas empresariales reales: servicios que se congelaban, procesos que tomaban horas y cómo los arreglé. Por Damián Briones.",
       back: "Volver al blog",
       intro:
         "Casos de estudio de proyectos reales y, de vez en cuando, notas sobre proyectos personales e investigación. Lo más reciente, aquí.",
@@ -210,6 +340,7 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       workedAt: "Trabajo realizado en",
       categories: {
         "case-study": "Caso de estudio",
+        cloud: "Cloud",
         project: "Proyecto",
         research: "Investigación",
         personal: "Personal",
@@ -220,11 +351,19 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
   en: {
     meta: {
       title: "Damian Briones",
+      homeTitle: "Damian Briones · AWS Cloud Architect in Ecuador",
+      description:
+        "AWS cost and security reviews, cloud migrations and monthly support for companies that run their own software.",
+      jobTitle: "Senior Software Engineer",
     },
     nav: {
       home: "Home",
-      experience: "Experience",
+      services: "Services",
+      cases: "Case studies",
+      about: "About",
       blog: "Blog",
+      contact: "Contact",
+      experience: "Experience",
       main: "Main",
       language: "Language",
       languages: { es: "Español", en: "English" },
@@ -237,43 +376,109 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
     },
     footer: {
       tagline:
-        "Software architecture, design and cloud for enterprise teams.",
-      available: "Open to new opportunities",
+        "AWS reviews, migrations and support for companies that run their own software.",
+      available: "Available for projects",
       explore: "Explore",
       contact: "Contact",
       rights: "All rights reserved.",
       built: "Built with Astro",
     },
+    whatsapp: {
+      message:
+        "Hi Damian, I saw your website and I would like to talk about my company's infrastructure.",
+    },
     hero: {
       name: "Damian Briones",
-      role: "Senior Software Engineer",
-      description:
-        "I help teams modernize and move enterprise systems to the cloud. Backend and architecture work across banking, logistics and commerce.",
+      tag: "Cloud Architect · AWS",
+      title: "AWS infrastructure that's secure, stable and not overpriced",
+      subtitle:
+        "I'm Damian Briones. I help companies that run their own software get their cloud in order, or move to AWS without stopping the business.",
       location: "Quito, Ecuador",
-      cv: "Download CV",
-      whatsapp: "WhatsApp",
+      whatsapp: "Tell me about your project on WhatsApp",
+      services: "See services",
       portraitAlt: "Portrait of Damian Briones",
     },
+    problems: {
+      title: "Does this sound familiar?",
+      cost: "The AWS bill keeps going up and nobody can explain why.",
+      backups: "You are not sure your backups actually work.",
+      server: "Your system depends on a server in the office.",
+      knowledge: "Only one person knows how everything is set up.",
+    },
     services: {
-      title: "Work with me",
+      title: "How I can help",
       intro:
-        "Three ways I can help a team that runs enterprise software.",
-      modernization: {
-        title: "Modernization",
-        text: "Move a legacy system to a current platform without stopping the business. I've taken services from .NET Framework to modern .NET and started splitting a monolith into microservices.",
+        "For companies that depend on their own software, and for software shops without a cloud specialist.",
+      review: {
+        title: "AWS review",
+        text: "We start here. I check the costs, security and backups of your AWS account. With that you know what is at risk, where you could save money and what to fix first.",
+        need: {
+          label: "What I need from you",
+          text: "Read-only access to your AWS account.",
+        },
+        get: {
+          label: "What you get",
+          text: "A report with the problems in order of priority.",
+        },
+        terms: {
+          label: "Scope and price",
+          text: "Fixed. We agree on both before I start.",
+        },
       },
-      cloud: {
-        title: "Cloud and infrastructure",
-        text: "Get systems running on AWS with containers and infrastructure as code. I work with Docker, OpenTofu and Azure DevOps.",
+      migration: {
+        title: "Migration to AWS",
+        text: "If your system runs on an office server or on other hosting, I move it to AWS. I do it in stages, so there is less risk and fewer interruptions.",
       },
-      architecture: {
-        title: "Architecture and performance",
-        text: "Design systems that stay maintainable, and find out why the slow ones are slow. I've cut queries from minutes to milliseconds.",
+      support: {
+        title: "Monthly support",
+        text: "Every month I check your costs, backups and security, and I keep improving what needs it.",
       },
     },
+    process: {
+      title: "How I work",
+      talk: {
+        title: "We talk",
+        text: "You tell me what you have and what worries you.",
+      },
+      review: {
+        title: "I review",
+        text: "I go through your setup and put the problems in order of priority.",
+      },
+      propose: {
+        title: "I propose",
+        text: "You get a plan with scope, timeline and price.",
+      },
+      implement: {
+        title: "I implement",
+        text: "I make the changes in stages and leave everything documented.",
+      },
+    },
+    cases: {
+      title: "Real problems I have solved",
+      intro: "They show how I look for the cause of a problem and fix it.",
+      problem: "Problem",
+      action: "What I did",
+      result: "Result",
+      asEmployee: "Work as an employee",
+      exampleTitle: "How I would handle a cloud case",
+      exampleIntro:
+        "These are example scenarios with made-up companies. They show how I would work on a system like yours.",
+      example: "Example scenario",
+      exampleAction: "What I would do",
+      exampleResult: "What you should end up with",
+      exampleNotice:
+        "This is an example scenario. The company is made up and this is not a project I did for a client. It shows how I would approach it.",
+    },
+    about: {
+      title: "I understand the infrastructure and the application too",
+      text: "I have spent {years} years building enterprise systems for banking, logistics and commerce. So I do not look only at the servers: I also understand how the software running on them behaves.",
+      experience: "Full experience",
+      cv: "Download CV",
+    },
     cta: {
-      title: "Have a system that needs modernizing?",
-      text: "Tell me about it. I reply by email or WhatsApp, in English or Spanish.",
+      title: "Want to talk about your infrastructure?",
+      text: "Tell me what you have today and what worries you. I reply in English or Spanish.",
+      whatsapp: "Message me on WhatsApp",
       email: "Send an email",
     },
     notFound: {
@@ -295,22 +500,19 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
     experience: {
       title: "Experience",
       description:
-        "Enterprise software since 2019: banking, logistics and commerce. I started by fixing systems and ended up designing them.",
+        "I have worked on enterprise software since 2019: banking, logistics and commerce. This is what I did at each company and the problems I had to solve.",
       years: "years of experience",
       companies: "companies",
       current: "Current",
       present: "present",
       all: "See full experience",
-      highlights: "Highlights",
       stack: "Stack",
       caseStudies: "Case studies",
-      readMore: "Read more",
-      readLess: "Read less",
     },
     blog: {
       title: "Blog",
       description: "Notes on whatever I'm building.",
-      seo: "Case studies from real enterprise projects, plus notes on side projects and research. By Damian Briones.",
+      seo: "Case studies from real enterprise systems: services that kept freezing, processes that took hours and how I fixed them. By Damian Briones.",
       back: "Back to blog",
       intro:
         "Case studies from real projects, plus the occasional note on side projects and research. The latest are right here.",
@@ -321,6 +523,7 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       workedAt: "Work done at",
       categories: {
         "case-study": "Case study",
+        cloud: "Cloud",
         project: "Project",
         research: "Research",
         personal: "Personal",

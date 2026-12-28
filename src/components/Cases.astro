@@ -1,0 +1,120 @@
+---
+import { getCollection } from "astro:content";
+import Icon from "./Icon.astro";
+import Link from "./Link.astro";
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Case studies with a `card` in their frontmatter: featured ones first, then
+// the newest.
+const cases = (
+  await getCollection("blog", ({ id }) => id.startsWith(`${lang}/`))
+)
+  .flatMap(({ id, data }) =>
+    ["case-study", "cloud"].includes(data.category) && data.card
+      ? [{ ...data, card: data.card, slug: id.slice(lang.length + 1) }]
+      : [],
+  )
+  .sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) ||
+      b.pubDate.valueOf() - a.pubDate.valueOf(),
+  );
+
+// Made-up scenarios never mix with the real cases: they get their own heading,
+// and their labels say "would". A group without cases isn't shown.
+const groups = [
+  {
+    title: t("cases.exampleTitle"),
+    intro: t("cases.exampleIntro"),
+    note: t("cases.example"),
+    labels: {
+      problem: t("cases.problem"),
+      action: t("cases.exampleAction"),
+      result: t("cases.exampleResult"),
+    },
+    items: cases.filter(({ example }) => example),
+  },
+  {
+    title: t("cases.title"),
+    intro: t("cases.intro"),
+    note: t("cases.asEmployee"),
+    labels: {
+      problem: t("cases.problem"),
+      action: t("cases.action"),
+      result: t("cases.result"),
+    },
+    items: cases.filter(({ example }) => !example),
+  },
+].filter(({ items }) => items.length > 0);
+
+const parts = ["problem", "action", "result"] as const;
+---
+
+{
+  groups.length > 0 && (
+    <section
+      id="cases"
+      class="flex w-full scroll-mt-24 flex-col gap-20 px-6 pb-24"
+    >
+      {groups.map(({ title: heading, intro, note, labels, items }) => (
+        <div class="mx-auto w-full max-w-4xl">
+          <div class="reveal">
+            <h2 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+              {heading}
+            </h2>
+            <p class="mt-4 max-w-lg text-pretty text-foreground/70">{intro}</p>
+          </div>
+
+          <ul class="mt-12 grid gap-6 md:grid-cols-2">
+            {items.map(({ slug, title, company, card }, i) => (
+              // The title is the link and its ::after covers the card, so the
+              // whole card is clickable but a screen reader only hears the title.
+              <li
+                class="reveal group relative flex flex-col rounded-2xl border border-foreground/10 p-6 transition duration-300 hover:border-primary/40 hover:shadow-[0_12px_32px_-16px_rgb(14_15_16/0.25)] has-focus-visible:border-primary/40 has-focus-visible:shadow-[0_12px_32px_-16px_rgb(14_15_16/0.25)]"
+                style={`--i: ${i + 1}`}
+              >
+                {company && (
+                  <p class="text-xs text-foreground/60">
+                    {company}
+                    <span aria-hidden="true" class="mx-1.5">·</span>
+                    {note}
+                  </p>
+                )}
+                <div class="mt-2 flex items-start justify-between gap-4">
+                  <h3 class="text-balance text-lg font-semibold tracking-tight transition-colors duration-300 group-hover:text-primary-ink group-has-focus-visible:text-primary-ink">
+                    <Link
+                      to={`blog/${slug}`}
+                      data-astro-prefetch
+                      class="after:absolute after:inset-0 after:rounded-2xl"
+                    >
+                      {title}
+                    </Link>
+                  </h3>
+                  <Icon
+                    name="arrowRight"
+                    class="mt-1 size-5 text-foreground/30 transition duration-300 group-hover:translate-x-1 group-hover:text-primary group-has-focus-visible:translate-x-1 group-has-focus-visible:text-primary"
+                  />
+                </div>
+                <dl class="mt-5 flex flex-col gap-4 border-t border-foreground/10 pt-5 text-sm">
+                  {parts.map((part) => (
+                    <div>
+                      <dt class="font-medium text-primary-ink">
+                        {labels[part]}
+                      </dt>
+                      <dd class="mt-1 text-pretty text-foreground/70">
+                        {card[part]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}

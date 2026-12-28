@@ -1,0 +1,43 @@
+---
+import { useTranslations, useCurrentLanguage } from "../i18n/utils";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Keys under process in src/i18n/ui.ts, in order.
+const steps = ["talk", "review", "propose", "implement"] as const;
+---
+
+<section id="process" class="w-full scroll-mt-24 px-6 pb-24">
+  <div class="mx-auto max-w-4xl">
+    <div class="reveal">
+      <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        {t("process.title")}
+      </h2>
+    </div>
+
+    <ol class="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((key, i) => (
+          <li
+            class="reveal border-t border-foreground/10 pt-5"
+            style={`--i: ${i + 1}`}
+          >
+            <span
+              aria-hidden="true"
+              class="font-mono text-xs text-foreground/60 tabular-nums"
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 class="mt-2 text-lg font-semibold tracking-tight">
+              {t(`process.${key}.title`)}
+            </h3>
+            <p class="mt-1.5 text-pretty text-sm text-foreground/70">
+              {t(`process.${key}.text`)}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

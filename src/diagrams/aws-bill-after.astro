@@ -1,0 +1,49 @@
+---
+import Figure from "../components/diagrams/Figure.astro";
+import { useCurrentLanguage } from "../i18n/utils";
+import { dots, flow, money } from "../lib/drawing";
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+
+// Drawn by hand because only this case splits one amount into parts with a name.
+// The column matches aws-bill-before. The four parts are the same size on purpose:
+// the article does not say how much each one costs.
+const parts = [
+  { es: "Discos sin máquina", en: "Disks with no machine" },
+  { es: "Pruebas de noche", en: "Test servers at night" },
+  { es: "Logs sin caducidad", en: "Logs that never expire" },
+  { es: "Máquinas muy grandes", en: "Oversized machines" },
+].map((label, i) => ({ label, slice: 33 + i * 22, y: 8 + i * 44 }));
+---
+
+<Figure
+  height={240}
+  alt={{
+    es: "Después: la diferencia queda separada en partes con nombre. Por ejemplo, discos de máquinas que ya no existen, ambientes de prueba encendidos de noche, logs que no caducan y máquinas más grandes de lo necesario.",
+    en: "After: the difference is split into parts with a name. For example, disks from machines that no longer exist, test environments running at night, logs that never expire and machines bigger than needed.",
+  }}
+  caption={{
+    lead: { es: "Después de la revisión.", en: "After the review." },
+    text: {
+      es: "Cada parte tiene un nombre y la empresa decide qué arreglar.",
+      en: "Every part has a name and the company decides what to fix.",
+    },
+  }}
+>
+  <rect x="1" y="120" width="104" height="88" rx="8" class="fill-primary-ink"></rect>
+  <text x="53" y="22" text-anchor="middle" class="fill-foreground text-[15px] font-semibold">{money(1800, lang)}</text>
+  <text x="53" y="230" text-anchor="middle" class="fill-foreground/70">{{ es: "Ahora", en: "Now" }[lang]}</text>
+  {
+    parts.map(({ label, slice, y }) => (
+      <>
+        <path d={`M105 ${slice + 9} C140 ${slice + 9} 138 ${y + 17} 172 ${y + 17}`} {...flow} />
+        <path d={`M105 ${slice + 14} C138 ${slice + 14} 140 ${y + 23} 172 ${y + 23}`} {...dots} />
+        <rect x="1" y={slice} width="104" height="18" rx="5" class="fill-primary-ink" />
+        <rect x="172" y={y} width="167" height="34" rx="8" class="fill-background stroke-foreground/40" stroke-width="1.5" />
+        <text x="186" y={y + 21.5} class="fill-foreground">
+          {label[lang]}
+        </text>
+      </>
+    ))
+  }
+</Figure>

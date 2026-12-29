@@ -49,7 +49,9 @@ Case studies and jobs link to each other. A post names its job in the
   `src/styles/global.css`, next to `.prose`, the style of all Markdown text
 - Outfit and JetBrains Mono through Astro's font API
 - Content collections for the blog and the experience entries
-- No UI framework: icons are inline SVGs in `src/components/Icon.astro`
+- [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/) for the articles with diagrams
+- No UI framework: icons are inline SVGs in `src/lib/icons.ts`, and diagrams are
+  SVGs drawn at build time
 
 **Layout.** Everything lines up on one 56rem column (`max-w-4xl` inside `px-6`),
 header and footer included. Blog, posts and experience put dates on the left
@@ -65,12 +67,13 @@ header and footer included. Blog, posts and experience put dates on the left
 ├── src/
 │   ├── components/          Hero, Problems, Services, Process, Cases, About, Cta, PageHeader, Nav, Footer…
 │   ├── content/
-│   │   ├── blog/{es,en}/    One markdown file per post and language
+│   │   ├── blog/{es,en}/    One file per post and language, `.md` or `.mdx`
 │   │   └── experience/{es,en}/  One markdown file per job and language
 │   ├── data/profile.ts      Contact details, asset paths and the technologies list
+│   ├── diagrams/            One file per diagram, with its texts
 │   ├── i18n/                UI strings (ui.ts) and language helpers
 │   ├── layouts/Layout.astro
-│   ├── lib/                 Helpers: experience.ts, seo.ts (URLs and schema.org data), whatsapp.ts, drawing.ts (strokes of the case drawings)
+│   ├── lib/                 Helpers: experience.ts, seo.ts (URLs and schema.org data), whatsapp.ts, diagram.ts (types, layout and checks of the diagrams), icons.ts, aws.ts
 │   ├── pages/               index, nube, experience, blog, 404, sitemap.xml, robots.txt
 │   │                        (English is generated under /en/)
 │   └── styles/global.css
@@ -87,7 +90,7 @@ page uses them now.
 `${lang}/${slug}`. UI text lives in `src/i18n/ui.ts`, so every new string needs
 both languages.
 
-**Blog post.** Add `src/content/blog/{es,en}/<slug>.md`:
+**Blog post.** Add `src/content/blog/{es,en}/<slug>.md`, or `.mdx` if it has diagrams:
 
 ```md
 ---
@@ -103,8 +106,14 @@ card: # optional: shows a case study on the home page
   problem: ...
   action: ...
   result: ...
+  diagrams: [office-server-before, office-server-after] # optional: under the card
 ---
 ```
+
+**Diagrams.** Each one is a file in `src/diagrams/` that says what is in it and what
+connects to what; the site draws it, with the official AWS icons
+(`src/assets/aws/`). In an article, write `<Diagram name="..." />`. How to make one
+is in [`.claude/rules/diagrams.md`](.claude/rules/diagrams.md).
 
 **Home page cases.** Every `case-study` or `cloud` post with a `card` is on the
 home page, the `featured` ones first and then the newest. The `example` ones get

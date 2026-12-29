@@ -4,7 +4,8 @@ import About from "../components/About.astro";
 import Cta from "../components/Cta.astro";
 import Icon from "../components/Icon.astro";
 import Link from "../components/Link.astro";
-import OutageDiagram from "../components/OutageDiagram.astro";
+import BeforeAfter from "../components/diagrams/BeforeAfter.astro";
+import Diagram from "../components/diagrams/Diagram.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PlanSample from "../components/PlanSample.astro";
 import ServiceStart from "../components/ServiceStart.astro";
@@ -80,7 +81,12 @@ const h2 = "text-balance text-3xl font-semibold tracking-tight sm:text-4xl";
           {t("cloudPage.outage.text")}
         </p>
       </div>
-      <div class="reveal mt-10"><OutageDiagram /></div>
+      <div class="reveal mt-10">
+        <BeforeAfter>
+          <Diagram name="power-cut-office" />
+          <Diagram name="power-cut-cloud" />
+        </BeforeAfter>
+      </div>
     </section>
 
     <section>

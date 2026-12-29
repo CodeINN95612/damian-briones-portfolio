@@ -1,0 +1,49 @@
+---
+import { getDiagram } from "../../diagrams";
+import { useCurrentLanguage } from "../../i18n/utils";
+import { BARS_HEIGHT, layout, turnsOnPhone } from "../../lib/diagram";
+import ArchitectureDrawing from "./ArchitectureDrawing.astro";
+import BarsDrawing from "./BarsDrawing.astro";
+import Figure from "./Figure.astro";
+
+/** A diagram from `src/diagrams/`, by its file name. */
+interface Props {
+  name: string;
+}
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const { diagram, Drawing } = getDiagram(Astro.props.name);
+const wide =
+  diagram?.kind === "architecture" ? layout(diagram, lang) : undefined;
+const phone =
+  diagram?.kind === "architecture" && turnsOnPhone(diagram)
+    ? layout(diagram, lang, "down")
+    : undefined;
+---
+
+{Drawing && <Drawing />}
+{
+  diagram?.kind === "bars" && (
+    <Figure height={BARS_HEIGHT} alt={diagram.alt} caption={diagram.caption}>
+      <BarsDrawing bars={diagram.bars} />
+    </Figure>
+  )
+}
+{
+  diagram && wide && (
+    <Figure
+      width={wide.width}
+      height={wide.height}
+      phone={phone}
+      alt={diagram.alt}
+      caption={diagram.caption}
+    >
+      <ArchitectureDrawing layout={wide} />
+      {phone && (
+        <Fragment slot="phone">
+          <ArchitectureDrawing layout={phone} />
+        </Fragment>
+      )}
+    </Figure>
+  )
+}

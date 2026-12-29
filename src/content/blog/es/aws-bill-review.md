@@ -9,6 +9,7 @@ card:
   problem: "La factura de AWS se duplicó en un año, con casi los mismos clientes. Nadie en el equipo es especialista y nadie quiere tocar nada."
   action: "Revisaría costos, seguridad y respaldos con acceso de solo lectura, y ordenaría lo que encuentre por riesgo y por esfuerzo."
   result: "Al final deberías tener un informe que explica en qué se va el dinero, qué riesgos hay y qué arreglar primero. Los cambios se deciden después."
+  diagrams: [aws-bill-before, aws-bill-after]
 ---
 
 ## El escenario

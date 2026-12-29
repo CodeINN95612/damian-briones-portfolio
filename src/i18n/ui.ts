@@ -129,22 +129,6 @@ type i18nStrings = {
     outage: {
       title: string;
       text: string;
-      office: string;
-      warehouse: string;
-      sales: string;
-      noPower: string;
-      stopped: string;
-      working: string;
-      server: string;
-      serverWhere: string;
-      system: string;
-      systemWhere: string;
-      before: string;
-      beforeText: string;
-      beforeAlt: string;
-      after: string;
-      afterText: string;
-      afterAlt: string;
     };
     offer: string;
     example: string;
@@ -187,39 +171,6 @@ type i18nStrings = {
     exampleIntro: string;
     example: string;
     exampleNotice: string;
-  };
-  /** The before and after drawings of the office-server-to-aws case study. */
-  officeServer: {
-    office: string;
-    warehouse: string;
-    server: string;
-    app: string;
-    database: string;
-    files: string;
-    disk: string;
-    nightly: string;
-    daily: string;
-    before: string;
-    beforeText: string;
-    beforeAlt: string;
-    after: string;
-    afterText: string;
-    afterAlt: string;
-  };
-  /** The drawings of the aws-bill-review case study. */
-  awsBill: {
-    yearAgo: string;
-    now: string;
-    disks: string;
-    tests: string;
-    logs: string;
-    machines: string;
-    before: string;
-    beforeText: string;
-    beforeAlt: string;
-    after: string;
-    afterText: string;
-    afterAlt: string;
   };
   /** The sample report in the services section. Made-up findings. */
   report: {
@@ -465,25 +416,6 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       outage: {
         title: "Tu correo probablemente ya está en la nube",
         text: "Si usas Microsoft 365 o Gmail, puedes abrir tu correo en el celular aunque la oficina no tenga luz. Con el inventario o la facturación no pasa lo mismo, porque están en un servidor dentro de la oficina.",
-        office: "Oficina",
-        warehouse: "Bodega",
-        sales: "Vendedores",
-        noPower: "Sin luz",
-        stopped: "Sin sistema",
-        working: "Trabajando",
-        server: "Servidor",
-        serverWhere: "en la oficina",
-        system: "Tu sistema",
-        systemWhere: "en la nube",
-        before: "Con el servidor en la oficina.",
-        beforeText: "Se va la luz ahí y se detienen todos, también los que sí tienen luz.",
-        beforeAlt:
-          "Con el servidor en la oficina: la oficina se queda sin luz, el servidor se apaga y la bodega y los vendedores no pueden trabajar.",
-        after: "Con el sistema en la nube.",
-        afterText:
-          "Los demás siguen si tienen luz e internet. La oficina sigue sin luz: ahí ayuda una laptop cargada y los datos del celular.",
-        afterAlt:
-          "Con el sistema en la nube: la oficina se queda sin luz, pero la bodega y los vendedores siguen trabajando.",
       },
       offer: "Un plan antes de mover nada",
       example: "Cómo haría la mudanza, en un escenario de ejemplo",
@@ -576,43 +508,6 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       example: "Escenario de ejemplo",
       exampleNotice:
         "Este es un escenario de ejemplo. La empresa es ficticia y no es un proyecto que haya hecho para un cliente. Muestra cómo lo abordaría.",
-    },
-    officeServer: {
-      office: "Oficina",
-      warehouse: "Bodega",
-      server: "Un solo servidor",
-      app: "Aplicación",
-      database: "Base de datos",
-      files: "Archivos",
-      disk: "Disco de respaldo",
-      nightly: "copia nocturna",
-      daily: "Copia diaria",
-      before: "Hoy.",
-      beforeText:
-        "Todo depende de un servidor, y el respaldo está conectado a él.",
-      beforeAlt:
-        "Antes: dos bodegas usan un solo servidor en la oficina, con la aplicación, la base de datos y los archivos. El respaldo es un disco conectado a ese servidor.",
-      after: "Después.",
-      afterText:
-        "Cada parte va por separado y las copias están fuera de la oficina.",
-      afterAlt:
-        "Después: la oficina y las dos bodegas usan la aplicación en AWS. La base de datos y los archivos están separados y se copian cada día.",
-    },
-    awsBill: {
-      yearAgo: "Hace un año",
-      now: "Ahora",
-      disks: "Discos sin máquina",
-      tests: "Pruebas de noche",
-      logs: "Logs sin caducidad",
-      machines: "Máquinas muy grandes",
-      before: "Hoy.",
-      beforeText: "La factura se duplicó y nadie sabe decir por qué.",
-      beforeAlt:
-        "Antes: hace un año la factura era de 900 dólares al mes y ahora es de 1.800. Nadie sabe explicar la diferencia.",
-      after: "Después de la revisión.",
-      afterText: "Cada parte tiene un nombre y la empresa decide qué arreglar.",
-      afterAlt:
-        "Después: la diferencia queda separada en partes con nombre. Por ejemplo, discos de máquinas que ya no existen, ambientes de prueba encendidos de noche, logs que no caducan y máquinas más grandes de lo necesario.",
     },
     report: {
       title: "Revisión de AWS",
@@ -872,25 +767,6 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       outage: {
         title: "Your email is probably in the cloud already",
         text: "If you use Microsoft 365 or Gmail, you can open your email on your phone even when the office has no power. Inventory or invoicing do not work like that, because they are on a server inside the office.",
-        office: "Office",
-        warehouse: "Warehouse",
-        sales: "Sales team",
-        noPower: "No power",
-        stopped: "System down",
-        working: "Working",
-        server: "Server",
-        serverWhere: "in the office",
-        system: "Your system",
-        systemWhere: "in the cloud",
-        before: "With the server in the office.",
-        beforeText: "The power goes out there and everyone stops, even the ones who do have power.",
-        beforeAlt:
-          "With the server in the office: the office loses power, the server turns off and the warehouse and the sales team cannot work.",
-        after: "With the system in the cloud.",
-        afterText:
-          "The others keep going if they have power and internet. The office still has no power: a charged laptop and mobile data help there.",
-        afterAlt:
-          "With the system in the cloud: the office loses power, but the warehouse and the sales team keep working.",
       },
       offer: "A plan before moving anything",
       example: "How I would do the move, in an example scenario",
@@ -983,43 +859,6 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       example: "Example scenario",
       exampleNotice:
         "This is an example scenario. The company is made up and this is not a project I did for a client. It shows how I would approach it.",
-    },
-    officeServer: {
-      office: "Office",
-      warehouse: "Warehouse",
-      server: "A single server",
-      app: "App",
-      database: "Database",
-      files: "Files",
-      disk: "Backup disk",
-      nightly: "nightly copy",
-      daily: "Daily copy",
-      before: "Today.",
-      beforeText:
-        "Everything depends on one server, and the backup is plugged into it.",
-      beforeAlt:
-        "Before: two warehouses use a single server in the office, with the app, the database and the files. The backup is a disk plugged into that same server.",
-      after: "After.",
-      afterText:
-        "Each part runs on its own and the copies are outside the office.",
-      afterAlt:
-        "After: the office and the two warehouses use the app on AWS. The database and the files are separate, and both are copied every day.",
-    },
-    awsBill: {
-      yearAgo: "A year ago",
-      now: "Now",
-      disks: "Disks with no machine",
-      tests: "Test servers at night",
-      logs: "Logs that never expire",
-      machines: "Oversized machines",
-      before: "Today.",
-      beforeText: "The bill doubled and nobody can say why.",
-      beforeAlt:
-        "Before: a year ago the bill was 900 dollars a month and now it is 1,800. Nobody can explain the difference.",
-      after: "After the review.",
-      afterText: "Every part has a name and the company decides what to fix.",
-      afterAlt:
-        "After: the difference is split into parts with a name. For example, disks from machines that no longer exist, test environments running at night, logs that never expire and machines bigger than needed.",
     },
     report: {
       title: "AWS review",

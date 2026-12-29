@@ -1,7 +1,9 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import BeforeAfter from "../../components/diagrams/BeforeAfter.astro";
 import Cta from "../../components/Cta.astro";
+import Diagram from "../../components/diagrams/Diagram.astro";
 import Icon from "../../components/Icon.astro";
 import Link from "../../components/Link.astro";
 import PageHeader from "../../components/PageHeader.astro";
@@ -135,7 +137,7 @@ const url = pageUrl(lang, `blog/${slug}`);
               )
             }
             <div class="prose">
-              <Content />
+              <Content components={{ BeforeAfter, Diagram }} />
             </div>
           </div>
         </div>

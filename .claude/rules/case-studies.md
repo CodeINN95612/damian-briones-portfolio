@@ -19,8 +19,9 @@ skill, published register), in `es` and `en` with the same slug.
   sentences each, using only what the article says. It puts the case on the home
   page with no labels, so write full sentences. A real case opens with `result`
   in large text, so make it one or two short sentences that work on their own. An
-  example reads in order and can have a drawing under it: a component listed in
-  `diagrams` in `Cases.astro`, showing only what the article says.
+  example reads in order and can have two diagrams under it, before and after:
+  `diagrams: [name, name]`, showing only what the article says (see
+  [`diagrams.md`](diagrams.md)).
   `featured: true` puts it first.
 
 ## Sections
@@ -45,7 +46,7 @@ Optional, when they add something:
 - **Constraints.** Licences, on-premises only, no budget, no vendor support,
   decisions above me.
 - **A diagram or short code snippet.** Only if it shows something the prose
-  can't.
+  can't. How to make one is in [`diagrams.md`](diagrams.md).
 - **What I'd tell a client.** One honest lesson or a thing I'd do differently.
 
 ## Rules

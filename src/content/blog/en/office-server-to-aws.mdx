@@ -9,6 +9,7 @@ card:
   problem: "Inventory and invoicing run on a single server in the office. If the power goes out or a disk fails, the company cannot sell."
   action: "I would get the backups out of the office first. Then I would build a copy on AWS, test it with the users, and only then make the switch."
   result: "You should end up with the system out of the office, backups that have been restored at least once, and a way back if something goes wrong."
+  diagrams: [office-server-before, office-server-after]
 ---
 
 ## The scenario
@@ -25,6 +26,8 @@ use it and make small changes, but nobody has had to install it from scratch.
 If the office loses power or internet, the warehouses cannot invoice. The backup
 is a nightly copy to an external disk plugged into the same server. Nobody has
 tried to restore it.
+
+<Diagram name="office-server-before" />
 
 So there are two different risks. The first is being without the system for a
 few hours. The second is losing the data, and that one is much worse.
@@ -57,6 +60,8 @@ For this size I would keep it simple:
 - The files in S3.
 - All of it written in OpenTofu, so it can be created again and does not depend
   on what one person remembers.
+
+<Diagram name="office-server-after" />
 
 I would load a copy of the data and ask a few people from each warehouse to work
 on it for a while, doing their usual tasks. I would also measure if it feels

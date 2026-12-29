@@ -9,6 +9,7 @@ card:
   problem: "El inventario y la facturación corren en un solo servidor en la oficina. Si se va la luz o falla un disco, la empresa no puede vender."
   action: "Primero sacaría los respaldos de la oficina. Después armaría una copia en AWS, la probaría con los usuarios y recién ahí haría el cambio."
   result: "Al final deberías tener el sistema fuera de la oficina, respaldos que ya se restauraron al menos una vez y un camino de regreso si algo sale mal."
+  diagrams: [office-server-before, office-server-after]
 ---
 
 ## El escenario
@@ -26,6 +27,8 @@ hacer cambios pequeños, pero nadie ha tenido que instalarlo desde cero.
 Si se va la luz o el internet de la oficina, las bodegas no pueden facturar. El
 respaldo es una copia nocturna a un disco externo que está conectado al mismo
 servidor. Nadie ha intentado restaurarla.
+
+<Diagram name="office-server-before" />
 
 Entonces hay dos riesgos distintos. El primero es quedarse sin sistema unas
 horas. El segundo es perder los datos, y ese es mucho peor.
@@ -58,6 +61,8 @@ Para este tamaño haría algo simple:
 - Los archivos en S3.
 - Todo escrito en OpenTofu, para que se pueda volver a crear y no dependa de lo
   que recuerde una persona.
+
+<Diagram name="office-server-after" />
 
 Cargaría una copia de los datos y pediría a unas pocas personas de cada bodega
 que trabajen ahí un rato, con sus tareas de siempre. También mediría si se siente

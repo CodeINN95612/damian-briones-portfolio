@@ -1,0 +1,106 @@
+---
+import { awsIcon, isAwsService } from "../../lib/aws";
+import { TILE, type Layout } from "../../lib/diagram";
+import { dashed, dots, flow } from "../../lib/drawing";
+import { icons, solid } from "../../lib/icons";
+
+/** The inside of an architecture diagram, once `layout()` has placed everything. */
+interface Props {
+  layout: Layout;
+}
+
+const { nodes, groups, links } = Astro.props.layout;
+const ICON = 24;
+---
+
+{
+  groups.map(({ label, x, y, width, height }) => (
+    <>
+      <rect {...{ x, y, width, height }} rx="14" class="stroke-foreground/25" stroke-width="1.5" />
+      <text x={x + 12} y={y + 19} class="fill-foreground/70">
+        {label}
+      </text>
+    </>
+  ))
+}
+{
+  links.map(({ kind, path, middle, arrow }) => (
+    <>
+      {kind === "use" && <path d={path(-3)} {...flow} />}
+      {kind !== "copy" && <path d={path(3)} {...dots} />}
+      {kind === "copy" && (
+        <>
+          <path d={path()} class="stroke-primary-ink" {...dashed} />
+          <path d={arrow} class="stroke-primary-ink" stroke-width="2" />
+        </>
+      )}
+      {kind === "down" && (
+        <>
+          <circle cx={middle.x} cy={middle.y + 3} r="10" class="fill-background" />
+          <path
+            d={`M${middle.x - 5} ${middle.y - 2} l10 10 m0 -10 l-10 10`}
+            class="stroke-foreground"
+            stroke-width="2.5"
+          />
+        </>
+      )}
+    </>
+  ))
+}
+{
+  nodes.map(({ icon, x, y, label, note, main, down }) => (
+    <>
+      {isAwsService(icon) ? (
+        <>
+          <image href={awsIcon(icon)} x={x - TILE / 2} y={y} width={TILE} height={TILE} />
+          {down && (
+            // The icon keeps its colours, so a cross in the corner says it is down.
+            <>
+              <circle cx={x + TILE / 2 - 8} cy={y + 8} r="8" class="fill-foreground" />
+              <path
+                d={`M${x + TILE / 2 - 11} ${y + 5} l6 6 m0 -6 l-6 6`}
+                class="stroke-background"
+                stroke-width="1.75"
+              />
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          <rect
+            x={x - TILE / 2}
+            y={y}
+            width={TILE}
+            height={TILE}
+            rx="8"
+            class:list={[
+              main && !down && "fill-primary-ink stroke-primary-ink",
+              !main && !down && "fill-background stroke-foreground/40",
+              down && "fill-foreground/8 stroke-foreground/30",
+            ]}
+            stroke-width="1.5"
+          />
+          <g
+            transform={`translate(${x - ICON / 2} ${y + (TILE - ICON) / 2})`}
+            stroke-width="1.75"
+            class:list={[
+              main && !down ? "text-background" : down ? "text-foreground/60" : "text-primary-ink",
+              solid.has(icon) ? "fill-current" : "stroke-current",
+            ]}
+            set:html={icons[icon]}
+          />
+        </>
+      )}
+      {label.map(({ text, y }) => (
+        <text x={x} y={y} text-anchor="middle" class="fill-foreground font-semibold">
+          {text}
+        </text>
+      ))}
+      {note.map(({ text, y }) => (
+        <text x={x} y={y} text-anchor="middle" class="fill-foreground/70 text-[12px] font-normal">
+          {text}
+        </text>
+      ))}
+    </>
+  ))
+}

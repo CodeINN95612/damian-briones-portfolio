@@ -4,7 +4,7 @@ import { glob } from "astro/loaders";
 // Entry ids are locale-prefixed by the directory layout: "es/sap-freezes",
 // "en/sap-freezes". Both languages share a slug, so the id is `${lang}/${slug}`.
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -25,7 +25,13 @@ const blog = defineCollection({
     example: z.boolean().default(false),
     /** The home page card. A case study without one is only in the blog. */
     card: z
-      .object({ problem: z.string(), action: z.string(), result: z.string() })
+      .object({
+        problem: z.string(),
+        action: z.string(),
+        result: z.string(),
+        /** Two diagrams that go under the card, before and after. */
+        diagrams: z.array(z.string()).length(2).optional(),
+      })
       .optional(),
     /** Puts the case before the others on the home page. */
     featured: z.boolean().default(false),

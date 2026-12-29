@@ -1,8 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import Link from "./Link.astro";
-import AwsBillDiagram from "./AwsBillDiagram.astro";
-import OfficeServerDiagram from "./OfficeServerDiagram.astro";
+import BeforeAfter from "./diagrams/BeforeAfter.astro";
+import Diagram from "./diagrams/Diagram.astro";
 import { useTranslations, useCurrentLanguage } from "../i18n/utils";
 
 const lang = useCurrentLanguage(Astro.currentLocale);
@@ -41,12 +41,6 @@ const groups = [
     items: cases.filter(({ example }) => !example),
   },
 ].filter(({ items }) => items.length > 0);
-
-// The drawing that goes under an example case, by slug.
-const diagrams: Record<string, typeof OfficeServerDiagram> = {
-  "office-server-to-aws": OfficeServerDiagram,
-  "aws-bill-review": AwsBillDiagram,
-};
 ---
 
 {
@@ -65,46 +59,45 @@ const diagrams: Record<string, typeof OfficeServerDiagram> = {
           </div>
 
           <ul class="mt-10 flex flex-col gap-16">
-            {items.map(({ slug, title, company, card, example }) => {
-              const Diagram = diagrams[slug];
-              return (
-                // The title is the link and its ::after covers the whole case, so
-                // all of it is clickable but a screen reader only hears the title.
-                <li class="reveal group relative grid gap-x-16 gap-y-3 md:grid-cols-[1fr_1.5fr]">
-                  <div>
-                    <h3 class="text-balance text-xl font-semibold tracking-tight">
-                      <Link to={`blog/${slug}`} data-astro-prefetch class="link after:absolute after:inset-0 group-hover:decoration-current">
-                        {title}
-                      </Link>
-                    </h3>
-                    {company && (
-                      <p class="mt-2 text-sm text-foreground/60">
-                        {company}. {note}.
-                      </p>
-                    )}
-                  </div>
-                  {/* A real case opens with how it ended, in large text. An example
-                      has no result, so it reads in order and ends with what the
-                      client should have. */}
-                  <div class="flex max-w-xl flex-col gap-3 text-pretty text-foreground/80">
-                    {!example && (
-                      <p class="mb-1 text-2xl/[1.25] font-medium tracking-tight text-foreground sm:text-[1.75rem]/[1.25]">
-                        {card.result}
-                      </p>
-                    )}
-                    <p>{card.problem}</p>
-                    <p>
-                      {card.action} {example && card.result}
+            {items.map(({ slug, title, company, card, example }) => (
+              // The title is the link and its ::after covers the whole case, so
+              // all of it is clickable but a screen reader only hears the title.
+              <li class="reveal group relative grid gap-x-16 gap-y-3 md:grid-cols-[1fr_1.5fr]">
+                <div>
+                  <h3 class="text-balance text-xl font-semibold tracking-tight">
+                    <Link to={`blog/${slug}`} data-astro-prefetch class="link after:absolute after:inset-0 group-hover:decoration-current">
+                      {title}
+                    </Link>
+                  </h3>
+                  {company && (
+                    <p class="mt-2 text-sm text-foreground/60">
+                      {company}. {note}.
                     </p>
-                  </div>
-                  {Diagram && (
-                    <div class="mt-7 mb-6 md:col-span-2">
-                      <Diagram />
-                    </div>
                   )}
-                </li>
-              );
-            })}
+                </div>
+                {/* A real case opens with how it ended, in large text. An example
+                    has no result, so it reads in order and ends with what the
+                    client should have. */}
+                <div class="flex max-w-xl flex-col gap-3 text-pretty text-foreground/80">
+                  {!example && (
+                    <p class="mb-1 text-2xl/[1.25] font-medium tracking-tight text-foreground sm:text-[1.75rem]/[1.25]">
+                      {card.result}
+                    </p>
+                  )}
+                  <p>{card.problem}</p>
+                  <p>
+                    {card.action} {example && card.result}
+                  </p>
+                </div>
+                {card.diagrams && (
+                  <div class="mt-7 mb-6 md:col-span-2">
+                    <BeforeAfter>
+                      {card.diagrams.map((name) => <Diagram name={name} />)}
+                    </BeforeAfter>
+                  </div>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       ))}

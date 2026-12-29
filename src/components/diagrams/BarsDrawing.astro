@@ -1,0 +1,77 @@
+---
+import { useCurrentLanguage } from "../../i18n/utils";
+import { BARS_HEIGHT, barScale, total, WIDTH, type Bars } from "../../lib/diagram";
+import { dashed, money } from "../../lib/drawing";
+
+/** The inside of a bar chart. The tallest bar fills the height and the rest are to scale.
+    Dashed is an amount nobody can explain. */
+interface Props {
+  bars: Bars["bars"];
+}
+
+const lang = useCurrentLanguage(Astro.currentLocale);
+const BASE = BARS_HEIGHT - 32;
+const GAP = 3;
+const { bars } = Astro.props;
+
+const scale = barScale(bars);
+const slot = WIDTH / bars.length;
+const width = Math.min(104, slot - 16);
+
+const drawn = bars.map((bar, i) => {
+  let from = 0;
+  return {
+    x: slot * (i + 0.5),
+    top: BASE - total(bar) * scale,
+    total: money(total(bar), lang),
+    label: bar.label[lang],
+    parts: bar.parts.map(({ value, label, unknown }, j) => {
+      const bottom = BASE - from * scale - (j ? GAP : 0);
+      from += value;
+      const y = BASE - from * scale;
+      const height = bottom - y;
+      return { y, height, unknown, label: label?.[lang] };
+    }),
+  };
+});
+---
+
+{
+  drawn.map(({ x, top, total, label, parts }) => (
+    <>
+      <text x={x} y={top - 11} text-anchor="middle" class="fill-foreground text-[15px] font-semibold">
+        {total}
+      </text>
+      {parts.map(({ y, height, unknown, label }) => (
+        <>
+          <rect
+            x={x - width / 2 + (unknown ? 1 : 0)}
+            y={y}
+            width={width - (unknown ? 2 : 0)}
+            height={height}
+            rx={Math.min(8, height / 2)}
+            class={unknown ? "stroke-primary-ink" : "fill-primary-ink"}
+            {...(unknown ? dashed : {})}
+          />
+          {(label || (unknown && height >= 40)) && (
+            <text
+              x={x}
+              y={y + height / 2}
+              text-anchor="middle"
+              dominant-baseline="central"
+              class:list={[
+                unknown ? "fill-primary-ink" : "fill-background",
+                !label && "text-[30px] font-semibold",
+              ]}
+            >
+              {label ?? "?"}
+            </text>
+          )}
+        </>
+      ))}
+      <text x={x} y={BASE + 22} text-anchor="middle" class="fill-foreground/70">
+        {label}
+      </text>
+    </>
+  ))
+}

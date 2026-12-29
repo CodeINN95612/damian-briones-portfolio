@@ -103,6 +103,11 @@
       margin-top: 2rem;
     }
 
+    > figure,
+    > figure + * {
+      margin-top: 2.25rem;
+    }
+
     > h2 + *,
     > h3 + * {
       margin-top: 0.75rem;

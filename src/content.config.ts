@@ -9,10 +9,10 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    /** Mostly case studies ("cloud" is for the cloud ones); the rest are the
-        occasional aside. */
+    /** Mostly case studies ("cloud" is for the cloud ones). A "guide" answers a
+        question a client would search for; the rest are the occasional aside. */
     category: z
-      .enum(["case-study", "cloud", "project", "research", "personal"])
+      .enum(["case-study", "cloud", "guide", "project", "research", "personal"])
       .default("case-study"),
     /** Slug of the job this post came out of, e.g. "mikmak". Links the post
         and the job to each other. */

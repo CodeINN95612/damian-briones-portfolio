@@ -1,6 +1,6 @@
 ---
 import { useCurrentLanguage } from "../../i18n/utils";
-import { BARS_HEIGHT, barScale, total, WIDTH, type Bars } from "../../lib/diagram";
+import { BARS_BASE as BASE, barLabel, barScale, LABEL_LINE, total, WIDTH, type Bars } from "../../lib/diagram";
 import { dashed, money } from "../../lib/drawing";
 
 /** The inside of a bar chart. The tallest bar fills the height and the rest are to scale.
@@ -10,7 +10,6 @@ interface Props {
 }
 
 const lang = useCurrentLanguage(Astro.currentLocale);
-const BASE = BARS_HEIGHT - 32;
 const GAP = 3;
 const { bars } = Astro.props;
 
@@ -24,7 +23,7 @@ const drawn = bars.map((bar, i) => {
     x: slot * (i + 0.5),
     top: BASE - total(bar) * scale,
     total: money(total(bar), lang),
-    label: bar.label[lang],
+    label: barLabel(bar, lang),
     parts: bar.parts.map(({ value, label, unknown }, j) => {
       const bottom = BASE - from * scale - (j ? GAP : 0);
       from += value;
@@ -69,9 +68,11 @@ const drawn = bars.map((bar, i) => {
           )}
         </>
       ))}
-      <text x={x} y={BASE + 22} text-anchor="middle" class="fill-foreground/70">
-        {label}
-      </text>
+      {label.map((line, i) => (
+        <text x={x} y={BASE + 22 + i * LABEL_LINE} text-anchor="middle" class="fill-foreground/70">
+          {line}
+        </text>
+      ))}
     </>
   ))
 }

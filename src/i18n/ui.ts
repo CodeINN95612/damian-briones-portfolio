@@ -245,6 +245,7 @@ type i18nStrings = {
     categories: {
       "case-study": string;
       cloud: string;
+      guide: string;
       project: string;
       research: string;
       personal: string;
@@ -597,6 +598,7 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       categories: {
         "case-study": "Caso de estudio",
         cloud: "Cloud",
+        guide: "Guía",
         project: "Proyecto",
         research: "Investigación",
         personal: "Personal",
@@ -949,6 +951,7 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       categories: {
         "case-study": "Case study",
         cloud: "Cloud",
+        guide: "Guide",
         project: "Project",
         research: "Research",
         personal: "Personal",

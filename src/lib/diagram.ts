@@ -79,7 +79,7 @@ export const bars = (diagram: Omit<Bars, "kind">): Bars => ({
 export const WIDTH = 342;
 export const TILE = 44;
 const COLUMN = 114;
-const LABEL_LINE = 15;
+export const LABEL_LINE = 15;
 const NOTE_LINE = 14;
 const LABEL_CHARS = 15;
 const NOTE_CHARS = 17;
@@ -296,8 +296,17 @@ export function layout(
 
 // ---------------------------------------------------------------------------
 
-export const BARS_HEIGHT = 240;
 const TALLEST_BAR = 175;
+/** Where the bars stand. Their labels go below. */
+export const BARS_BASE = 208;
+
+/** The label of a bar, in lines. */
+export const barLabel = ({ label }: Bar, lang: ValidLanguage) =>
+  wrap(label[lang], LABEL_CHARS);
+export const barsHeight = (bars: readonly Bar[], lang: ValidLanguage) =>
+  BARS_BASE +
+  17 +
+  LABEL_LINE * Math.max(...bars.map((bar) => barLabel(bar, lang).length));
 
 export const total = ({ parts }: Bar) =>
   parts.reduce((sum, { value }) => sum + value, 0);
@@ -335,6 +344,11 @@ export function validate(name: string, diagram: Architecture | Bars) {
           fail(`"${part.label.es}" is too small for its text, join it with another part`);
       }
     });
+    try {
+      for (const lang of ["es", "en"] as const) barsHeight(diagram.bars, lang);
+    } catch (error) {
+      fail((error as Error).message);
+    }
     return;
   }
 

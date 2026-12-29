@@ -1,0 +1,154 @@
+---
+title: "¿Servidor en la oficina o en la nube en Ecuador?"
+description: "La nube probablemente te va a costar algo más que un servidor en la oficina. Cuánto más, qué recibes a cambio y cómo saber si vale la pena."
+pubDate: 2026-12-28
+category: guide
+---
+
+Si tu servidor ya está viejo, tarde o temprano te va a llegar una cotización para
+comprar otro. Antes de pagarla vale la pena preguntarse si ese sistema tiene que
+seguir en la oficina.
+
+Voy a empezar por el costo: con la nube lo más probable es que pagues algo más.
+Entonces la pregunta es si vale la pena para tus clientes. Si se cae tu sistema y no los
+puedes atender, creo que sí. Si ellos ni se enteran, probablemente puedes quedarte
+como estás.
+
+Cuando digo nube me refiero a que tu sistema corre en los servidores de otra
+empresa, como Amazon, y tú entras por internet.
+
+## Cuándo no te hace falta
+
+Yo no movería nada si:
+
+- Casi todo tu trabajo es manual y usas poco el sistema.
+- Guardas muy pocos datos de tus clientes.
+- Lo único que tienes es una caja para cobrar.
+- Lo que gastas hoy es tan poco que no justifica el cambio, y puedes esperar si
+  algo se daña.
+- Una norma de seguridad te obliga a tener los datos en tu oficina.
+
+Eso sí, ten un respaldo en otro lugar. Eso hace falta con nube o sin nube.
+
+## Lo que se olvida al comprar un servidor
+
+La cotización trae el precio del equipo y nada más.
+
+Primero, no crece contigo. Lo que compras hoy tiene que alcanzar para el día más
+pesado del año. Si se queda corto, toca cambiarle piezas o comprar otro, y
+ninguna de las dos es fácil ni barata.
+
+Segundo, cuando se daña lo pagas tú. La pieza, la persona que la cambia y las
+horas que pasas sin sistema.
+
+Tercero, alguien tiene que cuidarlo. Esto es lo que más preocupa a las empresas
+cuando sale el tema: no tienen a nadie que lo maneje, no saben cómo funciona y
+tampoco tienen tiempo para aprender. La nube no quita todo ese trabajo. Alguien
+igual tiene que revisar permisos, actualizaciones y respaldos. Lo que ya no
+tienes que cuidar es el equipo, los discos y la energía.
+
+## Con varias oficinas es peor
+
+Trabajé en una empresa que tenía oficinas en varios lugares y un servidor en cada
+una. El sistema principal cambiaba varias veces por semana, y cada cambio había
+que subirlo a cada servidor.
+
+Con la base de datos era peor. Cada script y cada dato nuevo se tenía que repetir
+en todos los servidores, y eso era una operación completa para la persona a cargo.
+Si agregábamos un servicio nuevo, lo mismo. Te puedes imaginar cuánto trabajo es.
+
+También estaban las horas pico. Cada oficina tenía las suyas, pero todos los
+servidores estaban encendidos todo el día con todos sus recursos. Y en la hora
+pico igual no alcanzaban. Mejorarlos era caro y complicado.
+
+He visto los mismos problemas en otras empresas con servidores propios. En la nube
+el sistema es uno solo y todas las oficinas entran ahí.
+
+<BeforeAfter>
+  <Diagram name="servers-per-office" />
+  <Diagram name="one-system-cloud" />
+</BeforeAfter>
+
+## ¿Y la luz?
+
+En Ecuador la luz es barata, así que no vas a ahorrar mucho por ese lado. Un
+servidor pequeño encendido todo el día gasta unos 6 dólares al mes con la
+[tarifa comercial de Quito](https://arconel.gob.ec/wp-content/uploads/downloads/2026/09/pliego_tarifario_spee_2026_codificado_1.pdf).
+
+El problema es cuando se va. En 2024 llegamos a tener
+[cortes de hasta 14 horas al día](https://www.eluniverso.com/noticias/economia/gobierno-anuncia-cortes-de-luz-de-hasta-14-horas-diarias-nota/),
+y en noviembre de 2026
+[se fue la luz otra vez en varias ciudades](https://www.eldiario.ec/ecuador/apagon-en-ecuador-reportan-cortes-de-luz-en-quito-guayaquil-cuenca-portoviejo-y-otras-ciudades-23112026/).
+Una batería aguanta un rato, no tantas horas. Y si el servidor se apaga, nadie trabaja. Ni siquiera la sucursal que sí tiene luz.
+
+Entonces la pregunta es si la luz barata vale ese riesgo.
+
+La nube no te devuelve la luz. En tu oficina igual vas a necesitar una laptop
+cargada y el internet del celular. Pero los demás siguen trabajando.
+
+## Cuánto más cuesta la nube
+
+Hice la cuenta a cinco años. Comparé un servidor pequeño que se vende en Ecuador,
+con 4 núcleos y 16 GB de memoria, con uno parecido en AWS (la nube de Amazon).
+
+<Diagram name="server-vs-cloud" />
+
+En AWS hay dos precios. Uno es sin compromiso, y lo puedes dejar cuando quieras. El
+otro es mucho más bajo, pero te comprometes a pagar tres años. Cuando compras un
+servidor también te estás comprometiendo, así que ese es el que se debe comparar.
+
+Con ese precio la nube cuesta unos 700 dólares más en cinco años. Sin compromiso
+cuesta casi el doble que la oficina.
+
+La diferencia es menor de lo que era antes, porque los servidores están más caros.
+[Dell, HPE y Lenovo los subieron](https://pcserverandparts.com/news/server-price-increases-lead-times-2026/)
+desde fines de 2025 por la escasez de memoria (la fuente está en inglés). El precio
+también cambia bastante de una tienda a otra, así que pide más de una cotización.
+
+La barra de la oficina no incluye las reparaciones, un segundo disco ni las horas de
+quien lo mantiene. Con eso pueden salir casi iguales. Pero la nube tampoco se cuida
+sola, así que yo igual contaría con pagar algo más.
+
+De aquí salen los números:
+
+- **En la oficina:** [el servidor](https://1700digital.com/producto/servidor-dell-poweredge-t160-intel-xeon-16gb-2-teras-dual-gigabit/)
+  cuesta unos 3.690 dólares y [una batería](https://1700digital.com/producto/ups-apc-br1500-1500-va-1-5kva-900w/) unos 350. La luz de cinco años
+  suma unos 390, y una copia de 200 GB [en la nube](https://aws.amazon.com/es/s3/pricing/)
+  unos 280.
+- **En AWS, con compromiso:** unos 90 dólares al mes. Incluye el servidor, 200 GB de
+  disco, una copia de ese disco y su dirección de internet. Supuse que después de los
+  tres años renuevas al mismo precio.
+- **En AWS, sin compromiso:** unos 151 dólares al mes por lo mismo. Si lo enciendes
+  solo 12 horas al día de lunes a viernes, baja a unos 74.
+
+Son precios de diciembre de 2026. Los de AWS son los públicos, en Virginia,
+[con compromiso](https://aws.amazon.com/es/savingsplans/compute-pricing/) y
+[sin compromiso](https://aws.amazon.com/es/ec2/pricing/on-demand/). Ninguno incluye
+licencias de Windows ni impuestos. Pregúntale a tu contador por los de pagar un
+servicio del exterior.
+
+Con tu sistema los números van a ser otros. Lo importante es hacer la cuenta antes
+de decidir.
+
+## ¿Vale la pena para tus clientes?
+
+Lo que pagas de más es para que tu sistema siga funcionando cuando se va la luz en
+tu oficina. La nube también se puede caer, pero ya no depende de tu oficina ni de un
+equipo que tengas que reparar tú. Si eso vale la pena depende de lo que les pasa a tus
+clientes en ese momento.
+
+Yo me haría estas preguntas:
+
+1. ¿Qué no puede hacer un cliente si tu sistema se cae un día entero?
+2. ¿Te espera, o le compra a otro?
+3. ¿Cuántas veces pasó este año?
+4. ¿Cuánto perdiste cada vez?
+
+Compara eso con lo que pagarías de más. En el ejemplo son unos 140 dólares al año con
+compromiso, o unos 900 sin compromiso. Si las caídas de un año te cuestan más que
+eso, me parece que la nube vale la pena. Si nunca se ha caído, o tus clientes no lo
+notan, quizás no.
+
+Tampoco tienes que mover todo de una vez. Puedes empezar por lo que usan tus
+clientes y dejar el resto en la oficina. Aquí explico
+[qué haría con cada problema](/nube/).

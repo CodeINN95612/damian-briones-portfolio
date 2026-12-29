@@ -97,7 +97,7 @@ both languages.
 title: ...
 description: ...
 pubDate: 2026-01-15
-category: case-study # case-study | cloud | project | research | personal
+category: case-study # case-study | cloud | guide | project | research | personal
 experience: mikmak # optional: slug of a job
 company: Empresa de logística # optional, instead of `experience`: anonymous employer
 featured: true # optional: first on the home page
@@ -119,6 +119,9 @@ is in [`.claude/rules/diagrams.md`](.claude/rules/diagrams.md).
 home page, the `featured` ones first and then the newest. The `example` ones get
 their own block, apart from the real cases. For a future cloud case, set
 `category: cloud` and `featured: true` in both languages.
+
+**Guide.** `category: guide` is for an article that answers a question a client
+would type into Google. Every price and fact links to its source and says its date.
 
 **Case study.** The required and optional sections, and the frontmatter rules,
 are in [`.claude/rules/case-studies.md`](.claude/rules/case-studies.md).

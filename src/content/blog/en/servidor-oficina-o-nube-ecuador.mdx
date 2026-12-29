@@ -1,0 +1,155 @@
+---
+title: "Office server or cloud in Ecuador? How to decide"
+description: "The cloud will probably cost you a bit more than a server in the office. How much more, what you get for it and how to know if it is worth it."
+pubDate: 2026-12-28
+category: guide
+---
+
+If your server is getting old, sooner or later you will get a quote for a new one.
+Before you pay it, it is worth asking if that system has to stay in the office.
+
+I will start with the cost: with the cloud you will most likely pay a bit more.
+So the question is if it is worth it for your clients. If your system goes down and you
+cannot serve them, I think it is. If they do not even notice, you can probably stay
+as you are.
+
+When I say cloud I mean that your system runs on the servers of another company,
+like Amazon, and you use it over the internet.
+
+## When you do not need it
+
+I would not move anything if:
+
+- Almost all of your work is manual and you rarely use the system.
+- You keep very little data about your clients.
+- The only thing you have is a cash register.
+- What you spend today is so low that the change is not worth it, and you can wait
+  if something breaks.
+- A security rule forces you to keep the data in your office.
+
+That said, do keep a backup somewhere else. You need that with or without the
+cloud.
+
+## What people forget when they buy a server
+
+The quote has the price of the machine and nothing else.
+
+First, it does not grow with you. What you buy today has to be enough for the
+busiest day of the year. If it falls short you have to change parts or buy another
+one, and neither is easy or cheap.
+
+Second, when it breaks you pay for it. The part, the person who replaces it and
+the hours you spend without a system.
+
+Third, someone has to take care of it. This is what worries companies the most when
+the topic comes up: they have no one to manage it, they do not know how it works
+and they do not have the time to learn. The cloud does not remove all of that work.
+Someone still has to check permissions, updates and backups. What you do not have
+to take care of anymore is the machine, the disks and the power.
+
+## With several offices it is worse
+
+I worked at a company that had offices in several places and a server in each one.
+The main system changed several times a week, and each change had to be uploaded to
+each server.
+
+The database was worse. Every script and every piece of new data had to be repeated
+on all the servers, and that was a full operation for the person in charge. If we
+added a new service, the same thing. You can imagine how much work that is.
+
+Then there were the peak hours. Each office had its own, but all the servers were
+on all day with all of their resources. And at peak hours they were still not
+enough. Making them better was expensive and complicated.
+
+I have seen the same problems in other companies with their own servers. In the
+cloud there is only one system and every office uses it.
+
+<BeforeAfter>
+  <Diagram name="servers-per-office" />
+  <Diagram name="one-system-cloud" />
+</BeforeAfter>
+
+## What about electricity?
+
+Electricity is cheap in Ecuador, so you will not save much there. A small server
+that is on all day uses about 6 dollars a month with the
+[commercial rate in Quito](https://arconel.gob.ec/wp-content/uploads/downloads/2026/09/pliego_tarifario_spee_2026_codificado_1.pdf).
+
+The problem is when it goes out. In 2024 we got to
+[power cuts of up to 14 hours a day](https://www.eluniverso.com/noticias/economia/gobierno-anuncia-cortes-de-luz-de-hasta-14-horas-diarias-nota/),
+and in November 2026
+[the power went out again in several cities](https://www.eldiario.ec/ecuador/apagon-en-ecuador-reportan-cortes-de-luz-en-quito-guayaquil-cuenca-portoviejo-y-otras-ciudades-23112026/).
+A battery lasts for a while, not for that many hours. And if the server turns off,
+nobody works. Not even the branch that does have power.
+
+So the question is if the cheap electricity is worth that risk.
+
+The cloud does not bring the power back. In your office you will still need a
+charged laptop and mobile data. But everyone else keeps working.
+
+## How much more the cloud costs
+
+I did the math for five years. I compared a small server sold in Ecuador, with 4
+cores and 16 GB of memory, with a similar one on AWS (the Amazon cloud).
+
+<Diagram name="server-vs-cloud" />
+
+AWS has two prices. One has no commitment, and you can leave whenever you want. The
+other one is much lower, but you commit to paying for three years. When you buy a
+server you are also committing, so that is the one to compare.
+
+With that price the cloud costs about 700 dollars more in five years. Without a
+commitment it costs almost double what the office does.
+
+The difference is smaller than it used to be, because servers are more expensive now.
+[Dell, HPE and Lenovo have raised their prices](https://pcserverandparts.com/news/server-price-increases-lead-times-2026/)
+since late 2025 because of the memory shortage. The price also changes quite a bit
+from one store to another, so ask for more than one quote.
+
+The office bar does not include repairs, a second disk or the hours of whoever
+maintains it. With that they can end up almost the same. But the cloud does not take
+care of itself either, so I would still plan to pay a bit more.
+
+This is where the numbers come from:
+
+- **In the office:** [the server](https://1700digital.com/producto/servidor-dell-poweredge-t160-intel-xeon-16gb-2-teras-dual-gigabit/)
+  costs about 3,690 dollars and [a battery](https://1700digital.com/producto/ups-apc-br1500-1500-va-1-5kva-900w/) about 350. Five years of
+  electricity add about 390, and a 200 GB copy
+  [in the cloud](https://aws.amazon.com/s3/pricing/) about 280.
+- **On AWS, with a commitment:** about 90 dollars a month. That is the server, 200 GB
+  of disk, a copy of that disk and its internet address. I assumed that you renew at
+  the same price after the three years.
+- **On AWS, without a commitment:** about 151 dollars a month for the same thing. If
+  you only turn it on 12 hours a day from Monday to Friday, it goes down to about 74.
+
+These are prices from December 2026. The AWS ones are the public prices in Virginia,
+[with a commitment](https://aws.amazon.com/savingsplans/compute-pricing/) and
+[without one](https://aws.amazon.com/ec2/pricing/on-demand/). None of them include
+Windows licences or taxes. Ask your accountant about the taxes of paying for a
+service from abroad.
+
+With your system the numbers will be different. The important thing is to do the
+math before you decide.
+
+## Is it worth it for your clients?
+
+What you pay extra is for your system to keep working when the power goes out in
+your office. The cloud can go down too, but it does not depend on your office
+anymore, or on a machine that you have to repair. If that is worth it depends on what happens to your
+clients at that moment.
+
+I would ask myself these questions:
+
+1. What can a client not do if your system is down for a whole day?
+2. Do they wait for you, or do they buy from someone else?
+3. How many times did it happen this year?
+4. How much did you lose each time?
+
+Compare that with what you would pay extra. In the example it is about 140 dollars a
+year with a commitment, or about 900 without one. If the outages of one year cost you
+more than that, I think the cloud is worth it. If it has never gone down, or your
+clients do not notice, maybe not.
+
+You also do not have to move everything at once. You can start with what your
+clients use and leave the rest in the office. Here I explain
+[what I would do with each problem](/en/nube/).

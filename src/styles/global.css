@@ -103,8 +103,8 @@
       margin-top: 2rem;
     }
 
-    > figure,
-    > figure + * {
+    > :is(figure, .figures),
+    > :is(figure, .figures) + * {
       margin-top: 2.25rem;
     }
 

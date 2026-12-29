@@ -20,8 +20,8 @@ const companies = new Map(
   (await getJobs(lang)).map((job) => [job.slug, job.data.company]),
 );
 
-// Only offer categories that have posts, in the schema's order.
-const order = ["case-study", "cloud", "project", "research", "personal"] as const;
+// Only offer categories that have posts, guides first.
+const order = ["guide", "case-study", "cloud", "project", "research", "personal"] as const;
 const filters = order
   .map((category) => ({
     category,

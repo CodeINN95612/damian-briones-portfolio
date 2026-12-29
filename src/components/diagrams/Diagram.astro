@@ -1,7 +1,7 @@
 ---
 import { getDiagram } from "../../diagrams";
 import { useCurrentLanguage } from "../../i18n/utils";
-import { BARS_HEIGHT, layout, turnsOnPhone } from "../../lib/diagram";
+import { barsHeight, layout, turnsOnPhone } from "../../lib/diagram";
 import ArchitectureDrawing from "./ArchitectureDrawing.astro";
 import BarsDrawing from "./BarsDrawing.astro";
 import Figure from "./Figure.astro";
@@ -24,7 +24,7 @@ const phone =
 {Drawing && <Drawing />}
 {
   diagram?.kind === "bars" && (
-    <Figure height={BARS_HEIGHT} alt={diagram.alt} caption={diagram.caption}>
+    <Figure height={barsHeight(diagram.bars, lang)} alt={diagram.alt} caption={diagram.caption}>
       <BarsDrawing bars={diagram.bars} />
     </Figure>
   )

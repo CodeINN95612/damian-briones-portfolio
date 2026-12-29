@@ -61,6 +61,8 @@ covers how the software behaves and not only the servers it runs on.
   cheaper.
 - Bought software depends on what the vendor allows. Scanning paper documents is
   not offered, only where to store them and who can see them.
+- Visits in person are possible in Quito ("puedo ir"), not promised to every
+  client. The rest of the work is remote.
 - There is no real office-to-cloud migration to show, so never say or suggest
   that there is one.
 - Case studies from past employers stay anonymous ("a logistics company") and

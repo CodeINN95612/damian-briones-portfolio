@@ -544,14 +544,14 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       about: "Entiendo los programas, no solo los servidores",
       cta: {
         title: "Cuéntame qué tienes en ese servidor",
-        text: "Dime para qué lo usan y qué te preocupa. Si no sabes qué hay ahí, también podemos empezar por eso.",
+        text: "Dime para qué lo usan y qué te preocupa. Si no sabes qué hay ahí, también podemos empezar por eso. En Quito puedo ir a verlo.",
       },
     },
     process: {
       title: "Cómo trabajo",
       talk: {
         title: "Conversamos",
-        text: "Me cuentas qué tienes y qué te preocupa.",
+        text: "Me cuentas qué tienes y qué te preocupa. Si estás en Quito, puedo ir a tu empresa.",
       },
       review: {
         title: "Reviso",
@@ -951,14 +951,14 @@ export const ui: Record<ValidLanguage, i18nStrings> = {
       about: "I understand the software, not only the servers",
       cta: {
         title: "Tell me what is on that server",
-        text: "Tell me what you use it for and what worries you. If you do not know what is on it, we can also start there.",
+        text: "Tell me what you use it for and what worries you. If you do not know what is on it, we can also start there. In Quito I can come and see it.",
       },
     },
     process: {
       title: "How I work",
       talk: {
         title: "We talk",
-        text: "You tell me what you have and what worries you.",
+        text: "You tell me what you have and what worries you. If you are in Quito, I can come to your office.",
       },
       review: {
         title: "I review",

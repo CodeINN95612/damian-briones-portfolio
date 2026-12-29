@@ -120,7 +120,8 @@ keep it short: tell the problems that were solved, with `###` headings when ther
 are several, and put figures in the sentences. The schemas are in `src/content.config.ts`.
 
 **Profile.** Contact details (email, phone, LinkedIn, GitHub), the portrait
-(`src/assets/personal.jpg`, resized by Astro) and the CV (`public/cv.pdf`) are set in
+(`src/assets/personal.jpg`, resized by Astro) and the CV
+(`public/cv.pdf` in English, `public/cv-es.pdf` in Spanish) are set in
 `src/data/profile.ts`. The WhatsApp links open with a message from `whatsapp` in
 `ui.ts` (`message`, or `cloud` on `/nube`); build them with `whatsappUrl()`.
 

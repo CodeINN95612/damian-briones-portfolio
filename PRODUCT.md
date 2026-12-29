@@ -97,7 +97,8 @@ covers how the software behaves and not only the servers it runs on.
 - **Brand assets:** monogram in `public/damian-*.svg`, portrait in
   `src/assets/personal.jpg`, line drawing in `public/lines-bg.svg`, colours in
   `src/styles/global.css`, Outfit and JetBrains Mono in `astro.config.mjs`.
-- **CV:** `public/cv.pdf`, the version of December 5, 2026, in English.
+- **CV:** `public/cv.pdf` (English) and `public/cv-es.pdf` (Spanish), the version
+  of December 28, 2026. Its dates and titles match the experience page.
 
 Not available, so never make them up: testimonials, independent clients, real
 cloud case studies, an AWS certification (only once Damián confirms it), savings

@@ -25,7 +25,8 @@ export const profile = {
   /** ISO 3166-1 alpha-2. */
   countryCode: "EC",
 
-  cv: "/cv.pdf",
+  /** One per language. The English one keeps the address it always had. */
+  cv: { es: "/cv-es.pdf", en: "/cv.pdf" },
   /** Imported, so <Image> can resize it. Use `.src` for a plain URL. */
   image: portrait,
 } as const;
